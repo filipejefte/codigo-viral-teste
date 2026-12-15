@@ -40,7 +40,7 @@
     };
     requestAnimationFrame(tick);
   }
-  window.CV = { decode };
+  window.CV = Object.assign(window.CV || {}, { decode });
 
   const heads = [...document.querySelectorAll('[data-decode]')].map(h => {
     const lines = [...h.querySelectorAll('.l1, .l2')];
@@ -406,7 +406,7 @@
       mx.style.opacity = R.inten.toFixed(3);
       if (++n % 2 === 0) rainStep();
       if (portalVis) {
-        pN += (pT - pN) * .1;
+        pN += (pT - pN) * CV.k;
         portalDraw(pN, (now - t0) / 1000);
       }
       requestAnimationFrame(loop);
@@ -416,19 +416,12 @@
     mx.style.opacity = '.3';
   }
 
-  let rw = innerWidth, rh = innerHeight, rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => {
-      // a barra do navegador no celular muda a altura o tempo todo: só refaça a chuva quando mudar de verdade
-      if (innerWidth !== rw || Math.abs(innerHeight - rh) > 150) {
-        rw = innerWidth; rh = innerHeight;
-        rainBuild();
-        rainWarm(160);
-      }
-      portalBuild();
-      if (reduce) portalDraw(.4, 0); else portalProgress();
-    }, 150);
+  // a barra do navegador no celular não chega aqui: CV.onResize só avisa mudança de verdade
+  CV.onResize(() => {
+    rainBuild();
+    rainWarm(160);
+    portalBuild();
+    if (reduce) portalDraw(.4, 0); else portalProgress();
   });
   document.fonts.ready.then(() => {
     setup();

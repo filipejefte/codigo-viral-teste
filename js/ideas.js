@@ -178,7 +178,7 @@
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
-        pNow += (pTarget - pNow) * .1;
+        pNow += (pTarget - pNow) * CV.k;
         draw(pNow, (now - t0) / 1000);
       }
       requestAnimationFrame(loop);
@@ -186,10 +186,6 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { build(); if (reduce) still(); else readProgress(); }, 150);
-  });
+  CV.onResize(() => { build(); if (reduce) still(); else readProgress(); });
   document.fonts.ready.then(() => { build(); if (reduce) still(); });
 })();

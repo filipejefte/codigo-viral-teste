@@ -19,7 +19,7 @@
       if (seen.has(i)) return;
       seen.add(i);
       const text = `${seen.size}/${total}`;
-      if (window.CV) CV.decode(count, text, 360); else count.textContent = text;
+      if (window.CV && CV.decode) CV.decode(count, text, 360); else count.textContent = text;
       bar.style.setProperty('--done', (seen.size / total).toFixed(3));
     });
   });

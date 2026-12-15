@@ -228,7 +228,8 @@
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    chapCue.textContent = scrollY > max - 40 ? 'TOPO ↑' : 'ROLE ↓';
+    const cue = scrollY > max - 40 ? 'TOPO ↑' : 'ROLE ↓';
+    if (chapCue.textContent !== cue) chapCue.textContent = cue;
     readProgress();
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -240,7 +241,7 @@
         chapNum.textContent = e.target.dataset.chapter;
         if (chapLabel.dataset.final === label) return;
         // a pasta do terminal se decodifica quando o capítulo muda
-        if (window.CV) CV.decode(chapLabel, label, 420);
+        if (window.CV && CV.decode) CV.decode(chapLabel, label, 420);
         else { chapLabel.textContent = label; chapLabel.dataset.final = label; }
       });
     }, { rootMargin: '-50% 0px -50% 0px' }).observe(s);
@@ -267,7 +268,7 @@
             loop.n = 0;
           }
         }
-        pNow += (pTarget - pNow) * .09;
+        pNow += (pTarget - pNow) * CV.k;
         look.x += (look.tx - look.x) * .06;
         look.y += (look.ty - look.y) * .06;
         const sc = sceneAt(pNow);
@@ -280,18 +281,14 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => {
-      rains.forEach(o => { o.r.resize(); o.r.warm(140); });
-      if (engine) {
-        engine.cell = innerWidth < 700 ? 7 : 9;
-        engine.resize();
-        if (reduce) redrawStill();
-      }
-      readProgress();
-    }, 150);
+  CV.onResize(() => {
+    rains.forEach(o => { o.r.resize(); o.r.warm(140); });
+    if (engine) {
+      engine.cell = innerWidth < 700 ? 7 : 9;
+      engine.resize();
+      if (reduce) redrawStill();
+    }
+    readProgress();
   });
 
   document.fonts.ready.then(() => {

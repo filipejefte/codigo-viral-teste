@@ -206,7 +206,7 @@
       el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotate(${((1 - a) * -10).toFixed(2)}deg) scale(${(.45 + .55 * a).toFixed(3)})`;
       if (a > .95) {
         playing = i;
-        if (!decoded[i] && window.CV && !reduce) { decoded[i] = true; CV.decode(titles[i], null, 520); }
+        if (!decoded[i] && window.CV && CV.decode && !reduce) { decoded[i] = true; CV.decode(titles[i], null, 520); }
       }
     });
     cards.forEach((_, i) => {
@@ -256,7 +256,7 @@
     let n = 0;
     const loop = now => {
       if (visible) {
-        pN += (pT - pN) * .1;
+        pN += (pT - pN) * CV.k;
         // a compilação troca caracteres: 30 quadros por segundo bastam
         if (++n % 2 === 0 || pN > .3) draw(pN, (now - t0) / 1000);
       }
@@ -265,10 +265,6 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { layout(); if (reduce) still(); else { readProgress(); draw(pN, 0); } }, 150);
-  });
+  CV.onResize(() => { layout(); if (reduce) still(); else { readProgress(); draw(pN, 0); } });
   document.fonts.ready.then(() => { layout(); if (reduce) still(); else draw(pN, 0); });
 })();

@@ -922,3 +922,17 @@ a { color: inherit; }
 
 /* notas e linhas longas: mono em caixa normal, sem a caixa alta dos rótulos curtos */
 .sys.offer__tbd, .sys.guard__tbd, .foot__legal .sys, .sys.end__meta { text-transform: none; letter-spacing: .01em; font-size: 12px; line-height: 1.6; }
+
+/* ---------- Celular: cenas mais curtas ----------
+   No dedo, cada deslizada anda uma tela ou mais; com as alturas do computador
+   a mesma cena pedia o dobro de gestos e parecia não sair do lugar.
+   As animações seguem a proporção da cena, então terminam iguais, só que antes. */
+@media (max-width: 959px) {
+  .portal { height: 250vh; }
+  .faces { height: 540vh; }
+  .ideas { height: 340vh; }
+  .make { height: 350vh; }
+  .sell { height: 380vh; }
+  .post { height: 370vh; }
+  .access__pin { height: 250vh; }
+}

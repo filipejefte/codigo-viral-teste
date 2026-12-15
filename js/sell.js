@@ -137,7 +137,7 @@
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
     const loop = () => {
       if (visible && Math.abs(pT - pN) > .0003) {
-        pN += (pT - pN) * .1;
+        pN += (pT - pN) * CV.k;
         draw(pN);
       }
       requestAnimationFrame(loop);
@@ -145,10 +145,6 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { if (reduce) still(); else { layout(); readProgress(); draw(pN); } }, 150);
-  });
+  CV.onResize(() => { if (reduce) still(); else { layout(); readProgress(); draw(pN); } });
   document.fonts.ready.then(() => { if (reduce) still(); else { layout(); draw(pN); } });
 })();

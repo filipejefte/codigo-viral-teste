@@ -109,7 +109,7 @@
       barsTop[k].style.transform = `scaleX(${r >= 1 ? ((t * .07 + k * .31) % 1).toFixed(3) : 0})`;
 
       // redes conectadas: o nome da rede se decodifica
-      if (!decoded[k] && p > .46 + k * .03 && window.CV && !reduce) { decoded[k] = true; CV.decode(nets[k], null, 500); }
+      if (!decoded[k] && p > .46 + k * .03 && window.CV && CV.decode && !reduce) { decoded[k] = true; CV.decode(nets[k], null, 500); }
       el.classList.toggle('is-sched', p > SCHED[k]);
     });
 
@@ -170,7 +170,7 @@
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
-        pN += (pT - pN) * .1;
+        pN += (pT - pN) * CV.k;
         draw(pN, (now - t0) / 1000, true);
       }
       requestAnimationFrame(loop);
@@ -178,10 +178,6 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { layout(); if (reduce) still(); else readProgress(); }, 150);
-  });
+  CV.onResize(() => { layout(); if (reduce) still(); else readProgress(); });
   document.fonts.ready.then(() => { layout(); if (reduce) still(); });
 })();

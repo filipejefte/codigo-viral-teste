@@ -167,7 +167,7 @@
     const ta = sm(.7, .76, p);
     tag.style.opacity = ta.toFixed(3);
     tag.style.transform = `translateY(${((1 - ta) * 10).toFixed(1)}px)`;
-    if (ta > 0 && !tagDone.v) { tagDone.v = true; if (window.CV && !reduce) CV.decode(tagTxt, null, 600); }
+    if (ta > 0 && !tagDone.v) { tagDone.v = true; if (window.CV && CV.decode && !reduce) CV.decode(tagTxt, null, 600); }
     if (ta === 0 && tagDone.v) tagDone.v = false;
 
     const ready = p >= .66;
@@ -198,7 +198,7 @@
     if (buy.getAttribute('href') !== '#acesso') return;
     e.preventDefault();
     const text = 'Prévia · o link de compra entra quando a oferta for definida';
-    if (window.CV) CV.decode(msg, text, 520); else msg.textContent = text;
+    if (window.CV && CV.decode) CV.decode(msg, text, 520); else msg.textContent = text;
   });
 
   layout();
@@ -212,7 +212,7 @@
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
-        pN += (pT - pN) * .1;
+        pN += (pT - pN) * CV.k;
         tX += (tiltX - tX) * .08;
         tY += (tiltY - tY) * .08;
         draw(pN, (now - t0) / 1000);
@@ -222,10 +222,6 @@
     requestAnimationFrame(loop);
   }
 
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { layout(); if (reduce) draw(1, 0); else readProgress(); }, 150);
-  });
+  CV.onResize(() => { layout(); if (reduce) draw(1, 0); else readProgress(); });
   document.fonts.ready.then(() => { layout(); if (reduce) draw(1, 0); });
 })();
