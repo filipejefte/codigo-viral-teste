@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Código Viral · Crie. Venda. Sem aparecer.</title>
+  <meta name="description" content="A IA te ajuda a criar um negócio do zero e a divulgar nas redes sem mostrar o rosto.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050805">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Código Viral · Crie. Venda. Sem aparecer.">
+  <meta property="og:description" content="A IA te ajuda a criar um negócio do zero e a divulgar nas redes sem mostrar o rosto.">
+  <!-- og:image e og:url entram quando o domínio estiver definido (precisam de endereço absoluto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('cv-boot'))document.documentElement.classList.add('booting')}catch(e){}</script>
+</head>
+<body>
+  <canvas class="matrix" aria-hidden="true"></canvas>
+  <div class="boot" aria-hidden="true"><pre class="boot__log"></pre></div>
+  <a class="skip" href="#inicio">Pular para o conteúdo</a>
+
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Código Viral, voltar ao início">
+      <svg class="brand__mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M11 3 3 12l8 9"/><path d="M29 3l8 9-8 9"/><path d="M14.5 12.5l4 4.5L26 5"/></svg>
+      <span>Código Viral</span>
+    </a>
+    <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navmenu"><span data-menu-label>MENU</span> <span class="menu__lines" aria-hidden="true"></span></button>
+    <span class="top__progress" aria-hidden="true"></span>
+  </header>
+
+  <!-- menu: os capítulos como diretórios do sistema -->
+  <nav class="navmenu" id="navmenu" aria-label="Capítulos" hidden>
+    <div class="navmenu__in">
+      <p class="sys sys--dim navmenu__cmd" aria-hidden="true">codigo-viral:~$ ls</p>
+      <ol class="navmenu__list">
+        <li><a href="#inicio"><span class="navmenu__num">01</span>Início</a></li>
+        <li><a href="#pesquisa"><span class="navmenu__num">02</span>Pesquisa</a></li>
+        <li><a href="#criacao"><span class="navmenu__num">03</span>Criação</a></li>
+        <li><a href="#vendas"><span class="navmenu__num">04</span>Vendas</a></li>
+        <li><a href="#divulgacao"><span class="navmenu__num">05</span>Divulgação</a></li>
+        <li><a href="#acesso"><span class="navmenu__num">06</span>Acesso</a></li>
+        <li><a href="#garantia"><span class="navmenu__num">07</span>Garantia</a></li>
+        <li><a href="#duvidas"><span class="navmenu__num">08</span>Dúvidas</a></li>
+      </ol>
+      <a class="btn navmenu__btn" href="#acesso">Quero o Código Viral
+        <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01 · INÍCIO -->
+    <section class="hero" id="inicio" data-chapter="01" data-label="INÍCIO" data-rain=".42">
+
+      <div class="hero__copy">
+        <p class="sys"><span class="sys__dot"></span>CÓDIGO VIRAL <span class="sys__sep">/</span> ONLINE</p>
+        <h1 class="display" data-decode><span class="l1">Crie. Venda.</span><span class="l2">Sem aparecer.</span></h1>
+        <p class="lead">A IA te ajuda a criar um negócio do zero e a divulgar nas redes sem mostrar o rosto.</p>
+        <a class="btn" href="#entrar">Entrar no código
+          <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </a>
+      </div>
+
+      <div class="vsl">
+        <button class="vsl__poster" type="button" aria-label="Assistir ao vídeo de apresentação">
+          <canvas class="vsl__rain" aria-hidden="true"></canvas>
+          <span class="vsl__corner vsl__corner--tl" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--tr" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--bl" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--br" aria-hidden="true"></span>
+
+          <svg class="mascot" viewBox="0 0 200 210" aria-hidden="true">
+            <defs>
+              <radialGradient id="mgFill" cx="38%" cy="32%" r="75%">
+                <stop offset="0" stop-color="#D4FF9A"/><stop offset=".5" stop-color="#86F43F"/><stop offset="1" stop-color="#3DB31A"/>
+              </radialGradient>
+              <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1B3A1E"/><stop offset=".6" stop-color="#0C1C0E"/><stop offset="1" stop-color="#050C06"/>
+              </linearGradient>
+              <linearGradient id="mgShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="mgGlow" x="-50%" y="-200%" width="200%" height="500%">
+                <feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <clipPath id="mgClip"><circle cx="100" cy="100" r="78"/></clipPath>
+            </defs>
+            <circle class="mascot__ticks" cx="100" cy="100" r="92" fill="none"/>
+            <circle cx="100" cy="100" r="78" fill="url(#mgFill)"/>
+            <path class="mascot__body" fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
+            <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
+            <g class="mascot__eyes" filter="url(#mgGlow)">
+              <rect x="78" y="102" width="13" height="4.5" rx="2.25"/>
+              <circle cx="100" cy="104.25" r="2.6"/>
+              <rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
+            </g>
+            <g clip-path="url(#mgClip)"><g transform="skewX(-18)"><rect class="mascot__shine" x="-40" y="0" width="36" height="210" fill="url(#mgShine)"/></g></g>
+          </svg>
+
+          <span class="vsl__meta"><span class="sys__dot"></span>NINGUÉM.EXE <span class="sys__sep">/</span> VSL</span>
+          <span class="vsl__play">
+            <span class="vsl__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="vsl__playtxt">Assistir ao vídeo</span>
+          </span>
+          <span class="vsl__time" aria-hidden="true">00:00 / --:--</span>
+        </button>
+        <p class="vsl__note" role="status" hidden>Prévia: aqui entra a VSL. O ícone fica só no vídeo.</p>
+      </div>
+    </section>
+
+    <!-- Entrada no código-fonte -->
+    <section class="portal" id="entrar" data-chapter="01" data-label="INÍCIO" data-rain=".3" aria-labelledby="portal-title">
+      <div class="portal__stage">
+        <canvas class="portal__canvas" aria-hidden="true"></canvas>
+        <div class="portal__copy">
+          <p class="sys"><span class="sys__dot"></span>ACESSO AO CÓDIGO-FONTE</p>
+          <h2 class="display" id="portal-title" data-decode><span class="l1">Por trás de tudo,</span><span class="l2">existe código.</span></h2>
+          <p class="lead">Inclusive no seu próximo negócio. Você está prestes a entrar nele.</p>
+        </div>
+        <div class="portal__slot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Rostos em código binário -->
+    <section class="faces" id="rostos" data-chapter="01" data-label="INÍCIO" data-rain=".2" aria-label="Quem vende sem aparecer">
+      <div class="faces__stage">
+        <div class="faces__copy">
+          <p class="sys faces__hud" aria-hidden="true"><span class="sys__dot"></span><span data-hud-file>ROSTO_01.BIN</span> <span class="sys__sep">/</span> <span data-hud-state>DECODIFICADO</span> <span class="faces__pct" data-hud-pct>100%</span></p>
+          <div class="beats">
+            <h2 class="beat is-on"><span class="l1"><span>Alguém vendeu</span></span><span class="l2"><span>agora mesmo.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Você não viu</span></span><span class="l2"><span>o rosto.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Não precisava</span></span><span class="l2"><span>aparecer.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Pode ser</span></span><span class="l2"><span>qualquer um.</span></span></h2>
+            <div class="beat beat--last">
+              <h2><span class="l1"><span>Pode ser</span></span><span class="l2"><span>você.</span></span></h2>
+              <p class="lead">Da primeira ideia ao primeiro post, sem mostrar o rosto.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faces__view">
+          <svg class="faces__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle class="faces__ring-in" cx="100" cy="100" r="88"/></svg>
+          <canvas class="faces__canvas" aria-hidden="true"></canvas>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · PESQUISA: motor de ideias -->
+    <section class="ideas" id="pesquisa" data-chapter="02" data-label="PESQUISA" data-rain=".18" aria-labelledby="ideas-title">
+      <div class="ideas__stage">
+        <div class="ideas__copy">
+          <p class="sys"><span class="sys__dot"></span>02 <span class="sys__sep">/</span> MOTOR DE IDEIAS</p>
+          <h2 class="display" id="ideas-title" data-decode><span class="l1">O que você</span><span class="l2">pode vender?</span></h2>
+          <p class="lead">Pesquise ideias de produtos, apps e cursos ou comece com uma ideia sua.</p>
+          <form class="idea-own" autocomplete="off">
+            <label class="vh" for="idea-input">Sua ideia</label>
+            <input id="idea-input" name="ideia" type="text" maxlength="40" placeholder="Ou escreva a sua ideia" enterkeyhint="done">
+            <button type="submit">Usar</button>
+          </form>
+          <p class="vh">Formatos analisados: dropshipping, SaaS, e-book, curso online, aplicativo, mentoria e templates.</p>
+        </div>
+
+        <div class="ideas__view">
+          <canvas class="ideas__canvas" aria-hidden="true"></canvas>
+          <ul class="ideas__tags" aria-hidden="true">
+            <li class="ideas__tag"><span class="ideas__dot"></span>Dropshipping</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>SaaS</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>E-book</li>
+            <li class="ideas__tag" data-pick-tag><span class="ideas__dot"></span>Curso online</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Aplicativo</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Mentoria</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Templates</li>
+          </ul>
+          <div class="ideas__pick" role="status">
+            <span class="ideas__pick-label" data-pick-label>IDEIA SELECIONADA</span>
+            <strong data-pick>Curso de astronomia</strong>
+          </div>
+          <p class="sys sys--dim ideas__hud" aria-hidden="true"><span data-ideas-state>ANALISANDO FORMATOS</span><span data-ideas-pct>0%</span></p>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · CRIAÇÃO: estúdio de aulas -->
+    <section class="make" id="criacao" data-chapter="03" data-label="CRIAÇÃO" data-rain=".2" aria-labelledby="make-title">
+      <div class="make__stage">
+        <div class="make__copy">
+          <p class="sys"><span class="sys__dot"></span>03 <span class="sys__sep">/</span> ESTÚDIO DE AULAS</p>
+          <h2 class="display" id="make-title" data-decode><span class="l1">Nasce o</span><span class="l2">curso.</span></h2>
+          <p class="lead">A IA monta as aulas do zero ou edita os vídeos que você gravou.</p>
+          <p class="vh">Exemplo: o curso Órbita, astronomia para iniciantes, com aulas narradas.</p>
+        </div>
+
+        <div class="make__view">
+          <p class="sys sys--dim make__status" aria-hidden="true"><span data-make-state>COMPILANDO CAPA</span><span data-make-pct>0%</span></p>
+          <span class="book__shadow" aria-hidden="true"></span>
+          <div class="book" aria-hidden="true">
+            <div class="book__face book__front"><canvas class="book__cover"></canvas></div>
+            <div class="book__face book__back"></div>
+            <div class="book__face book__spine"><span>ÓRBITA</span></div>
+            <div class="book__face book__pages"></div>
+            <div class="book__face book__top"></div>
+            <div class="book__face book__bottom"></div>
+          </div>
+          <ol class="lessons" aria-label="Aulas do curso de exemplo">
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 01</span><strong class="lesson__title">A olho nu</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">04:12</span></span>
+            </li>
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 02</span><strong class="lesson__title">Os planetas</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">06:38</span></span>
+            </li>
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 03</span><strong class="lesson__title">As fases da Lua</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">05:04</span></span>
+            </li>
+          </ol>
+          <ol class="pipe" aria-label="Etapas da criação">
+            <li><span class="pipe__box" aria-hidden="true"></span>Roteiro</li>
+            <li><span class="pipe__box" aria-hidden="true"></span>Voz</li>
+            <li><span class="pipe__box" aria-hidden="true"></span>Edição</li>
+          </ol>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · VENDAS: a vitrine. A camada escura (esqueleto) é clonada desta pelo js/sell.js -->
+    <section class="sell" id="vendas" data-chapter="04" data-label="VENDAS" data-rain=".2" aria-labelledby="sell-title">
+      <div class="sell__stage">
+        <div class="sell__layer sell__layer--light">
+          <div class="sell__copy">
+            <p class="sys"><span class="sys__dot"></span>04 <span class="sys__sep">/</span> VENDAS</p>
+            <h2 class="display" id="sell-title" data-decode><span class="l1">Sua</span><span class="l2">vitrine.</span></h2>
+            <p class="lead">O Código Viral cria a página e te guia na conexão do meio de pagamento.</p>
+          </div>
+          <div class="sell__view">
+            <div class="browser" aria-hidden="true">
+              <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">orbita.exemplo</span></div>
+              <div class="site">
+                <div class="site__nav"><span class="site__logo"><i></i>Órbita</span><span class="site__links"><span>Aulas</span><span>Sobre</span><span>Entrar</span></span></div>
+                <div class="site__hero">
+                  <div class="site__text">
+                    <span class="site__kicker">CURSO ONLINE</span>
+                    <span class="site__h">Aprenda a ler o céu.</span>
+                    <span class="site__p">Astronomia para iniciantes, em aulas curtas e narradas.</span>
+                    <span class="site__btn">Quero começar</span>
+                  </div>
+                  <div class="site__art"><span class="site__planet"></span></div>
+                </div>
+                <div class="site__row"><span class="site__chip">3 aulas</span><span class="site__chip">Narradas</span><span class="site__chip">No celular</span></div>
+              </div>
+            </div>
+            <div class="pay">
+              <p class="pay__title">Pagamento</p>
+              <p class="pay__sub">O Código Viral te guia em cada passo.</p>
+              <ul class="pay__list">
+                <li class="pay__item" data-pay><span class="pay__icon pay__icon--pix" aria-hidden="true">PIX</span><span class="pay__name">Pix<small data-pay-state>Aguardando</small></span><span class="pay__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                <li class="pay__item" data-pay><span class="pay__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="pay__name">Cartão<small data-pay-state>Aguardando</small></span><span class="pay__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+              </ul>
+            </div>
+            <p class="sys sell__hud" aria-hidden="true"><span data-sell-state>PÁGINA PRONTA</span><span data-sell-pct>100%</span></p>
+          </div>
+        </div>
+        <div class="sell__line" aria-hidden="true"><span class="sell__bits"></span></div>
+      </div>
+    </section>
+
+    <!-- 05 · DIVULGAÇÃO: uma aula vira três vídeos agendados -->
+    <section class="post" id="divulgacao" data-chapter="05" data-label="DIVULGAÇÃO" data-rain=".2" aria-labelledby="post-title">
+      <div class="post__stage">
+        <div class="post__copy">
+          <p class="sys"><span class="sys__dot"></span>05 <span class="sys__sep">/</span> DIVULGAÇÃO</p>
+          <h2 class="display" id="post-title" data-decode><span class="l1">Uma aula.</span><span class="l2">Três vídeos.</span></h2>
+          <p class="lead">Conecte suas redes, revise os vídeos e escolha os horários de publicação.</p>
+          <ol class="slots" aria-label="Horários de publicação. Toque para ver o vídeo de cada horário.">
+            <li><button class="slot" type="button" data-slot="0" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>09h00</button></li>
+            <li><button class="slot" type="button" data-slot="1" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>14h00</button></li>
+            <li><button class="slot" type="button" data-slot="2" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>19h00</button></li>
+          </ol>
+        </div>
+
+        <div class="post__view">
+          <p class="sys sys--dim post__hud" aria-hidden="true"><span data-post-state>AULA SELECIONADA</span><span data-post-pct>0%</span></p>
+          <div class="lesson post__src" aria-hidden="true">
+            <span class="lesson__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="lesson__body"><span class="lesson__num">AULA 02</span><strong class="lesson__title">Os planetas</strong></span>
+            <span class="lesson__side"><span class="lesson__wave"></span><span class="lesson__time">06:38</span></span>
+          </div>
+          <ul class="phones" aria-label="Vídeos curtos gerados da aula Os planetas">
+            <li class="phone" data-phone="0">
+              <div class="phone__screen phone__screen--rings">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">TikTok</span></span>
+                <p class="phone__cap">De que são feitos os <mark>anéis</mark>?</p>
+                <span class="phone__tag">Agendado · 09h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
+              </div>
+            </li>
+            <li class="phone" data-phone="1">
+              <div class="phone__screen phone__screen--mars">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">Reels</span></span>
+                <p class="phone__cap">Por que Marte é <mark>vermelho</mark>?</p>
+                <span class="phone__tag">Agendado · 14h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
+              </div>
+            </li>
+            <li class="phone" data-phone="2">
+              <div class="phone__screen phone__screen--eclipse">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">Shorts</span></span>
+                <p class="phone__cap">Como nasce um <mark>eclipse</mark>?</p>
+                <span class="phone__tag">Agendado · 19h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
+              </div>
+            </li>
+          </ul>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · ACESSO: as quatro etapas compilam no sistema, e a oferta aparece -->
+    <section class="access" id="acesso" data-chapter="06" data-label="ACESSO" data-rain=".3" aria-labelledby="access-title">
+      <div class="access__pin">
+        <div class="access__stage">
+          <div class="access__copy">
+            <p class="sys"><span class="sys__dot"></span>06 <span class="sys__sep">/</span> ACESSO</p>
+            <h2 class="display" id="access-title" data-decode><span class="l1">Seu próximo</span><span class="l2">projeto.</span></h2>
+            <p class="lead">Da primeira ideia ao primeiro post. Use no ChatGPT ou no Claude.</p>
+          </div>
+
+          <div class="access__view" aria-hidden="true">
+            <p class="sys sys--dim access__hud"><span data-access-state>COMPILANDO SISTEMA</span><span data-access-pct>0%</span></p>
+            <canvas class="access__canvas"></canvas>
+            <div class="logo3d">
+              <div class="logo3d__body"></div>
+            </div>
+            <p class="access__tag"><span class="access__tag-dot"></span><span data-access-tag>SISTEMA PRONTO</span></p>
+            <ol class="build">
+              <li class="build__line"><span class="build__st">[    ]</span>~/02_pesquisa</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/03_criacao</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/04_vendas</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/05_divulgacao</li>
+            </ol>
+            <span class="cross cross--tl"></span>
+            <span class="cross cross--tr"></span>
+            <span class="cross cross--bl"></span>
+            <span class="cross cross--br"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div class="offer__card">
+          <div class="offer__inc">
+            <p class="sys"><span class="sys__dot"></span>O QUE VOCÊ RECEBE</p>
+            <ol class="offer__list">
+              <li><span class="offer__num">02</span><span><strong>Pesquisa</strong>Descobre o que você pode vender.</span></li>
+              <li><span class="offer__num">03</span><span><strong>Criação</strong>Monta o curso, aula por aula.</span></li>
+              <li><span class="offer__num">04</span><span><strong>Vendas</strong>Cria a página e guia a conexão do pagamento.</span></li>
+              <li><span class="offer__num">05</span><span><strong>Divulgação</strong>Transforma cada aula em vídeos curtos e agenda os posts.</span></li>
+            </ol>
+          </div>
+          <div class="offer__buy">
+            <p class="sys sys--dim">ACESSO AO CÓDIGO VIRAL</p>
+            <p class="offer__price is-tbd"><span class="offer__cur">R$</span><span class="offer__val">A definir</span></p>
+            <a class="btn offer__btn" href="#acesso" data-checkout>Quero o Código Viral
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <p class="offer__note">Assinatura da IA contratada à parte.</p>
+            <p class="sys sys--dim offer__tbd" role="status" data-checkout-msg>Prévia · preço e link de compra entram quando a oferta for definida</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · GARANTIA: seção curta, sem trava; o selo gira com a rolagem e os sete dias acendem -->
+    <section class="guard" id="garantia" data-chapter="07" data-label="GARANTIA" data-rain=".24" aria-labelledby="guard-title">
+      <div class="guard__seal" aria-hidden="true">
+        <svg class="seal" viewBox="0 0 240 240">
+          <defs><path id="seal-ring" d="M120 120m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0"/></defs>
+          <circle class="seal__outer" cx="120" cy="120" r="114"/>
+          <circle class="seal__inner" cx="120" cy="120" r="74"/>
+          <g class="seal__spin">
+            <text class="seal__ring"><textPath href="#seal-ring" textLength="574" lengthAdjust="spacing">GARANTIA · 7 DIAS · DINHEIRO DE VOLTA · GARANTIA · 7 DIAS · DINHEIRO DE VOLTA ·</textPath></text>
+          </g>
+        </svg>
+        <span class="seal__num" data-seal-num>7</span>
+        <span class="seal__unit">DIAS</span>
+      </div>
+
+      <div class="guard__copy">
+        <p class="sys"><span class="sys__dot"></span>07 <span class="sys__sep">/</span> GARANTIA</p>
+        <h2 class="display" id="guard-title" data-decode><span class="l1">Sete dias</span><span class="l2">para testar.</span></h2>
+        <p class="lead">Use o Código Viral no seu próximo projeto. Se não fizer sentido para você, peça o reembolso em até 7 dias e receba todo o valor de volta.</p>
+        <ol class="days" aria-label="Prazo da garantia: 7 dias a partir da compra">
+          <li class="day"><span>D1</span></li>
+          <li class="day"><span>D2</span></li>
+          <li class="day"><span>D3</span></li>
+          <li class="day"><span>D4</span></li>
+          <li class="day"><span>D5</span></li>
+          <li class="day"><span>D6</span></li>
+          <li class="day"><span>D7</span></li>
+        </ol>
+        <p class="guard__cmd" aria-hidden="true"><span class="guard__prompt">$</span> reembolso --prazo 7d <span class="guard__ok" data-guard-ok>garantido</span></p>
+        <p class="sys sys--dim guard__tbd">Prévia · 7 dias é o prazo mínimo do Código de Defesa do Consumidor para compras online. Ajuste se a garantia for maior.</p>
+      </div>
+    </section>
+
+    <!-- 08 · DÚVIDAS: perguntas que quebram objeções; uma aberta por vez -->
+    <section class="faq" id="duvidas" data-chapter="08" data-label="DÚVIDAS" data-rain=".18" aria-labelledby="faq-title">
+      <div class="faq__head">
+        <p class="sys"><span class="sys__dot"></span>08 <span class="sys__sep">/</span> DÚVIDAS</p>
+        <h2 class="display" id="faq-title" data-decode><span class="l1">Antes de</span><span class="l2">entrar.</span></h2>
+        <p class="lead">As perguntas que quase todo mundo faz antes de começar.</p>
+        <p class="faq__count" aria-live="polite"><span class="faq__bar" aria-hidden="true"><i></i></span><span data-faq-count>0/6</span> resolvidas</p>
+      </div>
+
+      <div class="faq__list">
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">01</span><span class="qa__q">Preciso aparecer nos vídeos?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Não. Esse é o ponto do Código Viral: o seu negócio vende e divulga sem que você mostre o rosto ou a voz.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">02</span><span class="qa__q">Preciso saber programar ou usar ferramentas difíceis?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Não. Você usa o Código Viral conversando com a IA em português, e ela te guia em cada etapa: pesquisa, criação, vendas e divulgação.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">03</span><span class="qa__q">Preciso pagar alguma IA?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Sim. O Código Viral funciona dentro do ChatGPT ou do Claude, e a assinatura da IA é contratada à parte, direto com quem a oferece.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">04</span><span class="qa__q">Funciona no celular?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Sim. O ChatGPT e o Claude têm aplicativo para celular, e você usa o Código Viral por lá.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">05</span><span class="qa__q">Em quanto tempo eu começo a vender?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Depende do seu projeto e do tempo que você dedica a ele. O Código Viral encurta o caminho da ideia ao primeiro post, mas não promete faturamento.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">06</span><span class="qa__q">E se eu não gostar?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Você tem 7 dias de garantia. Peça o reembolso dentro desse prazo e receba todo o valor de volta.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 09 · INICIAR: fecha o círculo com a última linha do código do capítulo 01 -->
+    <section class="end" id="iniciar" data-chapter="09" data-label="INICIAR" data-rain=".4" aria-labelledby="end-title">
+      <div class="end__main">
+        <p class="end__code" aria-hidden="true"><span class="end__typed" data-end-code></span><span class="end__cur"></span></p>
+        <h2 class="display end__title" id="end-title" data-decode><span class="l1">Pode ser</span><span class="l2">você.</span></h2>
+        <p class="lead end__lead">Da primeira ideia ao primeiro post, sem mostrar o rosto.</p>
+        <a class="btn end__btn" href="#acesso">Quero o Código Viral
+          <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <p class="sys sys--dim end__meta">7 dias de garantia <span class="sys__sep">·</span> Assinatura da IA à parte</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__row">
+      <a class="brand foot__brand" href="#inicio" aria-label="Código Viral, voltar ao início">
+        <svg class="brand__mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M11 3 3 12l8 9"/><path d="M29 3l8 9-8 9"/><path d="M14.5 12.5l4 4.5L26 5"/></svg>
+        <span>Código Viral</span>
+      </a>
+      <ul class="foot__links">
+        <li><a href="#" data-tbd>Termos de uso</a></li>
+        <li><a href="#" data-tbd>Política de privacidade</a></li>
+        <li><a href="#" data-tbd>Contato</a></li>
+      </ul>
+    </div>
+    <div class="foot__legal">
+      <p><span class="foot__tbd">[Razão social]</span> · CNPJ <span class="foot__tbd">[00.000.000/0000-00]</span></p>
+      <p>ChatGPT é marca da OpenAI e Claude é marca da Anthropic. O Código Viral não é afiliado a nenhuma das duas.</p>
+      <p>© 2026 Código Viral. Todos os direitos reservados.</p>
+      <p class="sys sys--dim">Prévia · razão social, CNPJ, contato e links legais entram quando forem definidos</p>
+    </div>
+  </footer>
+
+  <nav class="chapbar" aria-label="Capítulo atual">
+    <span class="chapbar__path"><span class="chapbar__host">codigo-viral:</span>~/<b data-chap-num>01</b>_<span data-chap-label>INÍCIO</span><span class="chapbar__cur" aria-hidden="true"></span></span>
+    <span data-chap-cue>ROLE ↓</span>
+  </nav>
+
+  <script src="js/face.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/ideas.js"></script>
+  <script src="js/make.js"></script>
+  <script src="js/sell.js"></script>
+  <script src="js/post.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/guard.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/end.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/matrix.js"></script>
+</body>
+</html>
