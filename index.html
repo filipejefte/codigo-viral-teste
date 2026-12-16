@@ -3,45 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
   <title>Código Viral · Da ideia à divulgação</title>
   <meta name="description" content="Você conta o que quer vender. O Código Viral pesquisa o mercado com você, ajuda a criar o produto e monta a página e os vídeos para divulgar.">
-  <meta name="theme-color" content="#060907">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- link do checkout da Kiwify: vazio = prévia, o botão de compra só mostra o aviso -->
+  <meta name="cv:checkout" content="">
+  <meta name="theme-color" content="#050805">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Código Viral · Da ideia à divulgação">
+  <meta property="og:title" content="Código Viral · Tire sua ideia do papel e coloque à venda na internet.">
   <meta property="og:description" content="Você conta o que quer vender. O Código Viral pesquisa o mercado com você, ajuda a criar o produto e monta a página e os vídeos para divulgar.">
   <!-- og:image e og:url entram quando o domínio estiver definido (precisam de endereço absoluto) -->
-  <!-- Link do checkout da Kiwify: preencha content quando a oferta estiver confirmada.
-       Vazio = prévia, o botão de compra não leva a lugar nenhum. -->
-  <meta name="cv:checkout" content="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')}catch(e){}</script>
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('cv-boot'))document.documentElement.classList.add('booting')}catch(e){}</script>
 </head>
 <body>
-  <!-- cores do personagem, usadas pelos três desenhos dele na página -->
-  <svg class="defs" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="mgFill" cx="38%" cy="32%" r="75%">
-        <stop offset="0" stop-color="#C9FFDC"/><stop offset=".5" stop-color="#41FF83"/><stop offset="1" stop-color="#0E9F47"/>
-      </radialGradient>
-      <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#16301F"/><stop offset=".6" stop-color="#0A1710"/><stop offset="1" stop-color="#040A06"/>
-      </linearGradient>
-      <linearGradient id="mgShine" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <filter id="mgGlow" x="-50%" y="-200%" width="200%" height="500%">
-        <feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <clipPath id="mgClip"><circle cx="100" cy="100" r="78"/></clipPath>
-    </defs>
-  </svg>
-
+  <canvas class="matrix" aria-hidden="true"></canvas>
+  <div class="boot" aria-hidden="true"><pre class="boot__log"></pre></div>
   <a class="skip" href="#inicio">Pular para o conteúdo</a>
 
   <header class="top">
@@ -53,16 +35,19 @@
     <span class="top__progress" aria-hidden="true"></span>
   </header>
 
-  <nav class="navmenu" id="navmenu" aria-label="Seções" hidden>
+  <!-- menu: os capítulos como diretórios do sistema -->
+  <nav class="navmenu" id="navmenu" aria-label="Capítulos" hidden>
     <div class="navmenu__in">
       <p class="sys sys--dim navmenu__cmd" aria-hidden="true">codigo-viral:~$ ls</p>
       <ol class="navmenu__list">
         <li><a href="#inicio"><span class="navmenu__num">01</span>Início</a></li>
-        <li><a href="#demo"><span class="navmenu__num">02</span>Demonstração</a></li>
-        <li><a href="#catalogo"><span class="navmenu__num">03</span>O que vender</a></li>
-        <li><a href="#operacao"><span class="navmenu__num">04</span>Do site ao pedido</a></li>
-        <li><a href="#oferta"><span class="navmenu__num">05</span>O que você recebe</a></li>
-        <li><a href="#duvidas"><span class="navmenu__num">06</span>Dúvidas</a></li>
+        <li><a href="#pesquisa"><span class="navmenu__num">02</span>Pesquisa</a></li>
+        <li><a href="#criacao"><span class="navmenu__num">03</span>Criação</a></li>
+        <li><a href="#vendas"><span class="navmenu__num">04</span>Vendas</a></li>
+        <li><a href="#divulgacao"><span class="navmenu__num">05</span>Divulgação</a></li>
+        <li><a href="#acesso"><span class="navmenu__num">06</span>Acesso</a></li>
+        <li><a href="#garantia"><span class="navmenu__num">07</span>Garantia</a></li>
+        <li><a href="#duvidas"><span class="navmenu__num">08</span>Dúvidas</a></li>
       </ol>
       <a class="btn navmenu__btn" href="#oferta">Ver o que eu recebo
         <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -71,564 +56,438 @@
   </nav>
 
   <main>
-    <!-- 01 · INÍCIO: a primeira frase vira um projeto -->
-    <section class="hero" id="inicio" data-chapter="01" data-label="inicio" aria-labelledby="hero-title">
+    <!-- 01 · INÍCIO -->
+    <section class="hero" id="inicio" data-chapter="01" data-label="INÍCIO" data-rain=".42">
+
       <div class="hero__copy">
-        <p class="sys"><span class="sys__dot"></span>DA IDEIA À DIVULGAÇÃO</p>
-        <h1 class="hero__title" id="hero-title">Tire sua ideia do papel e coloque à venda na internet.</h1>
+        <p class="sys"><span class="sys__dot"></span>CÓDIGO VIRAL <span class="sys__sep">/</span> DA IDEIA À DIVULGAÇÃO</p>
+        <h1 class="display" data-decode><span class="l1">Tire sua ideia do papel</span><span class="l2">e coloque à venda na internet.</span></h1>
         <p class="lead">Você conta o que quer vender. O Código Viral pesquisa o mercado com você, ajuda a criar o produto e monta a página e os vídeos para divulgar. Dá para começar sem aparecer.</p>
-        <div class="hero__ctas">
-          <a class="btn" href="#demo" data-track="demo_cta">Ver uma ideia ganhar forma
+        <div class="hero__btns">
+          <a class="btn" href="#entrar">Ver uma ideia ganhar forma
             <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
           </a>
           <a class="btn btn--ghost" href="#oferta">Ver o que eu recebo</a>
         </div>
-        <p class="hero__alt">Já tem um produto? Comece pela <a href="#op-pagina">página</a>, pela <a href="#op-divulgacao">divulgação</a> ou pelos <a href="#passo-5">vídeos</a>.</p>
+        <p class="hero__alt">Já tem um produto? Comece pela <a href="#vendas">página</a>, pela <a href="#divulgacao">divulgação</a> ou pelos <a href="#criacao">vídeos</a>.</p>
       </div>
 
-      <div class="hero__art">
-        <canvas class="rain rain--hero" aria-hidden="true"></canvas>
-        <svg class="mascot mascot--hero" viewBox="0 0 200 210" aria-hidden="true">
-          <circle class="mascot__ticks" cx="100" cy="100" r="92"/>
-          <circle class="mascot__disc" cx="100" cy="100" r="78" fill="url(#mgFill)"/>
-          <g class="mascot__fig">
-            <path fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
-            <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
-            <g class="mascot__look"><g class="mascot__eyes" filter="url(#mgGlow)">
-              <rect x="78" y="102" width="13" height="4.5" rx="2.25"/><circle cx="100" cy="104.25" r="2.6"/><rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
-            </g></g>
-          </g>
-          <g clip-path="url(#mgClip)"><g transform="skewX(-18)"><rect class="mascot__shine" x="-40" y="0" width="36" height="210" fill="url(#mgShine)"/></g></g>
-        </svg>
+      <div class="vsl">
+        <button class="vsl__poster" type="button" aria-label="Assistir ao vídeo de apresentação">
+          <canvas class="vsl__rain" aria-hidden="true"></canvas>
+          <span class="vsl__corner vsl__corner--tl" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--tr" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--bl" aria-hidden="true"></span>
+          <span class="vsl__corner vsl__corner--br" aria-hidden="true"></span>
 
-        <div class="term">
-          <div class="term__bar">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="term__file" data-term-file aria-hidden="true">excel-processos-seletivos</span>
-            <span class="tag">Exemplo ilustrativo</span>
-            <button class="replay" type="button" data-term-replay hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever
-            </button>
-          </div>
-          <div class="term__body" aria-hidden="true">
-            <p class="term__me"><span class="term__p">&gt;</span> <span data-type>Quero criar um curso de Excel</span></p>
-            <p class="term__cv"><span class="term__who">Código Viral</span><span data-type>Em que situação seu aluno precisaria usar o Excel?</span></p>
-            <p class="term__me"><span class="term__p">&gt;</span> <span data-type>Num teste de emprego</span></p>
-            <div class="term__proj">
-              <span class="term__label">Título do projeto</span>
-              <strong data-term-title>Excel para processos seletivos</strong>
+          <svg class="mascot" viewBox="0 0 200 210" aria-hidden="true">
+            <defs>
+              <radialGradient id="mgFill" cx="38%" cy="32%" r="75%">
+                <stop offset="0" stop-color="#D4FF9A"/><stop offset=".5" stop-color="#86F43F"/><stop offset="1" stop-color="#3DB31A"/>
+              </radialGradient>
+              <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1B3A1E"/><stop offset=".6" stop-color="#0C1C0E"/><stop offset="1" stop-color="#050C06"/>
+              </linearGradient>
+              <linearGradient id="mgShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="mgGlow" x="-50%" y="-200%" width="200%" height="500%">
+                <feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <clipPath id="mgClip"><circle cx="100" cy="100" r="78"/></clipPath>
+            </defs>
+            <circle class="mascot__ticks" cx="100" cy="100" r="92" fill="none"/>
+            <circle cx="100" cy="100" r="78" fill="url(#mgFill)"/>
+            <path class="mascot__body" fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
+            <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
+            <g class="mascot__eyes" filter="url(#mgGlow)">
+              <rect x="78" y="102" width="13" height="4.5" rx="2.25"/>
+              <circle cx="100" cy="104.25" r="2.6"/>
+              <rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
+            </g>
+            <g clip-path="url(#mgClip)"><g transform="skewX(-18)"><rect class="mascot__shine" x="-40" y="0" width="36" height="210" fill="url(#mgShine)"/></g></g>
+          </svg>
+
+          <span class="vsl__meta"><span class="sys__dot"></span>NINGUÉM.EXE <span class="sys__sep">/</span> VSL</span>
+          <span class="vsl__play">
+            <span class="vsl__playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="vsl__playtxt">Assistir ao vídeo</span>
+          </span>
+          <span class="vsl__time" aria-hidden="true">00:00 / --:--</span>
+        </button>
+        <p class="vsl__note" role="status" hidden>Prévia: aqui entra a VSL. O ícone fica só no vídeo.</p>
+      </div>
+    </section>
+
+    <!-- Entrada no código-fonte -->
+    <section class="portal" id="entrar" data-chapter="01" data-label="INÍCIO" data-rain=".3" aria-labelledby="portal-title">
+      <div class="portal__stage">
+        <canvas class="portal__canvas" aria-hidden="true"></canvas>
+        <div class="portal__copy">
+          <p class="sys"><span class="sys__dot"></span>ACESSO AO CÓDIGO-FONTE</p>
+          <h2 class="display" id="portal-title" data-decode><span class="l1">Por trás de tudo,</span><span class="l2">existe código.</span></h2>
+          <p class="lead">Inclusive no seu próximo negócio. Você está prestes a entrar nele.</p>
+        </div>
+        <div class="portal__slot" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Rostos em código binário -->
+    <section class="faces" id="rostos" data-chapter="01" data-label="INÍCIO" data-rain=".2" aria-label="Quem vende sem aparecer">
+      <div class="faces__stage">
+        <div class="faces__copy">
+          <p class="sys faces__hud" aria-hidden="true"><span class="sys__dot"></span><span data-hud-file>ROSTO_01.BIN</span> <span class="sys__sep">/</span> <span data-hud-state>DECODIFICADO</span> <span class="faces__pct" data-hud-pct>100%</span></p>
+          <div class="beats">
+            <h2 class="beat is-on"><span class="l1"><span>Alguém vendeu</span></span><span class="l2"><span>agora mesmo.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Você não viu</span></span><span class="l2"><span>o rosto.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Não precisava</span></span><span class="l2"><span>aparecer.</span></span></h2>
+            <h2 class="beat"><span class="l1"><span>Pode ser</span></span><span class="l2"><span>qualquer um.</span></span></h2>
+            <div class="beat beat--last">
+              <h2><span class="l1"><span>Pode ser</span></span><span class="l2"><span>você.</span></span></h2>
+              <p class="lead">Da primeira ideia ao primeiro post, sem mostrar o rosto.</p>
             </div>
           </div>
-          <p class="vh">Exemplo ilustrativo. A pessoa escreve: Quero criar um curso de Excel. O Código Viral pergunta: Em que situação seu aluno precisaria usar o Excel? A resposta, Num teste de emprego, muda o título do projeto para Excel para processos seletivos.</p>
+        </div>
+
+        <div class="faces__view">
+          <svg class="faces__ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle class="faces__ring-in" cx="100" cy="100" r="88"/></svg>
+          <canvas class="faces__canvas" aria-hidden="true"></canvas>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
         </div>
       </div>
     </section>
 
-    <!-- 02 · DEMONSTRAÇÃO: o círculo do personagem vira a máscara que abre o projeto -->
-    <section class="demo" id="demo" data-chapter="02" data-label="demonstracao" aria-labelledby="demo-title">
-      <div class="mask">
-        <div class="mask__stage">
-          <canvas class="rain rain--mask" aria-hidden="true"></canvas>
-          <div class="mask__reveal">
-            <div class="sheetbg" aria-hidden="true">
-              <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span>
-            </div>
-            <div class="mask__copy">
-              <p class="sys"><span class="sys__dot"></span>02 <span class="sys__sep">/</span> DEMONSTRAÇÃO</p>
-              <h2 class="h2" id="demo-title">Uma frase vira uma oferta.</h2>
-              <p class="lead">Acompanhe a mesma ideia até o primeiro vídeo. O exemplo do curso de Excel é fictício e serve para mostrar como funciona.</p>
-            </div>
+    <!-- 02 · PESQUISA: motor de ideias -->
+    <section class="ideas" id="pesquisa" data-chapter="02" data-label="PESQUISA" data-rain=".18" aria-labelledby="ideas-title">
+      <div class="ideas__stage">
+        <div class="ideas__copy">
+          <p class="sys"><span class="sys__dot"></span>02 <span class="sys__sep">/</span> MOTOR DE IDEIAS</p>
+          <h2 class="display" id="ideas-title" data-decode><span class="l1">O que você</span><span class="l2">quer vender?</span></h2>
+          <p class="lead">Uma frase já serve. O Código Viral pesquisa quem compra, o que essas pessoas usam hoje e o que ainda precisa ser testado.</p>
+          <form class="idea-own" autocomplete="off">
+            <label class="vh" for="idea-input">Sua ideia</label>
+            <input id="idea-input" name="ideia" type="text" maxlength="40" placeholder="Ou escreva a sua ideia" enterkeyhint="done">
+            <button type="submit">Usar</button>
+          </form>
+          <p class="vh">Formatos possíveis: produto físico, dropshipping, infoproduto, e-book, curso online, modelos e Micro-SaaS.</p>
+        </div>
+
+        <div class="ideas__view">
+          <canvas class="ideas__canvas" aria-hidden="true"></canvas>
+          <ul class="ideas__tags" aria-hidden="true">
+            <li class="ideas__tag"><span class="ideas__dot"></span>Dropshipping</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Micro-SaaS</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>E-book</li>
+            <li class="ideas__tag" data-pick-tag><span class="ideas__dot"></span>Curso online</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Produto físico</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Infoproduto</li>
+            <li class="ideas__tag"><span class="ideas__dot"></span>Modelos</li>
+          </ul>
+          <div class="ideas__pick" role="status">
+            <span class="ideas__pick-label" data-pick-label>IDEIA SELECIONADA</span>
+            <strong data-pick>Curso de astronomia</strong>
           </div>
-          <svg class="mascot mascot--mask" viewBox="0 0 200 210" aria-hidden="true">
-            <circle class="mascot__ticks" cx="100" cy="100" r="92"/>
-            <circle class="mascot__disc" cx="100" cy="100" r="78" fill="url(#mgFill)"/>
-            <g class="mascot__fig">
-              <path fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
-              <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
-              <g class="mascot__look"><g class="mascot__eyes" filter="url(#mgGlow)">
-                <rect x="78" y="102" width="13" height="4.5" rx="2.25"/><circle cx="100" cy="104.25" r="2.6"/><rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
-              </g></g>
-            </g>
-          </svg>
+          <p class="sys sys--dim ideas__hud" aria-hidden="true"><span data-ideas-state>ANALISANDO FORMATOS</span><span data-ideas-pct>0%</span></p>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
         </div>
       </div>
+    </section>
 
-      <!-- No computador a janela fica parada no centro e muda de tela a cada passo.
-           No celular, sem JavaScript ou com movimento reduzido, cada passo traz a sua janela. -->
-      <div class="demo__steps">
-        <div class="demo__frame" aria-hidden="true">
-          <div class="win__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="win__file">excel-processos-seletivos <span class="win__step" data-frame-step>01 / pesquisa</span></span>
-            <span class="tag">Exemplo ilustrativo</span>
-          </div>
-        </div>
-        <button class="replay demo__replay" type="button" data-frame-replay>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever
-        </button>
-
-        <!-- 01 · pesquisa -->
-        <div class="step" data-n="1">
-          <div class="step__copy" id="passo-1">
-            <p class="step__num">01 <span class="sys__sep">/</span> PESQUISA</p>
-            <h3 class="step__title">“Será que alguém pagaria por isso?”</h3>
-            <p class="step__text">Sua frase fica no topo. Antes de criar qualquer coisa, o Código Viral pergunta quem compraria, o que essa pessoa usa hoje e o que ainda falta testar.</p>
-          </div>
-          <div class="win" data-step="01 / pesquisa">
-            <div class="win__bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="win__file" aria-hidden="true">01 / pesquisa</span>
-              <span class="tag">Exemplo ilustrativo</span>
-              <button class="replay win__replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever</button>
-            </div>
-            <div class="win__body res">
-              <p class="res__prompt fx" style="--d:.1"><span class="term__p">&gt;</span> Quero criar um curso de Excel</p>
-              <p class="win__hud fx" style="--d:.45">3 perguntas antes de criar</p>
-              <ol class="res__list">
-                <li class="res__q fx" style="--d:.8"><span class="res__n">01</span><span><strong>Quem compraria?</strong>Quem tem entrevista marcada e vai fazer um teste de Excel.</span></li>
-                <li class="res__q fx" style="--d:1.4"><span class="res__n">02</span><span><strong>O que essa pessoa usa hoje?</strong>Vídeos gratuitos soltos, sem exercícios no formato do teste.</span></li>
-                <li class="res__q fx" style="--d:2"><span class="res__n">03</span><span><strong>O que ainda precisa testar?</strong>Se ela pagaria por um treino focado no teste.</span></li>
-              </ol>
-            </div>
-          </div>
+    <!-- 03 · CRIAÇÃO: estúdio de aulas -->
+    <section class="make" id="criacao" data-chapter="03" data-label="CRIAÇÃO" data-rain=".2" aria-labelledby="make-title">
+      <div class="make__stage">
+        <div class="make__copy">
+          <p class="sys"><span class="sys__dot"></span>03 <span class="sys__sep">/</span> ESTÚDIO DE AULAS</p>
+          <h2 class="display" id="make-title" data-decode><span class="l1">Nasce o</span><span class="l2">curso.</span></h2>
+          <p class="lead">Começa por uma aula piloto. Narrada sem rosto ou gravada por você: o Código Viral roteiriza, edita, corta e legenda.</p>
+          <p class="vh">Exemplo: o curso Órbita, astronomia para iniciantes, com aulas narradas.</p>
         </div>
 
-        <!-- 02 · versões -->
-        <div class="step" data-n="2">
-          <div class="step__copy" id="passo-2">
-            <p class="step__num">02 <span class="sys__sep">/</span> VERSÕES</p>
-            <h3 class="step__title">“Qual dessas versões você quer testar?”</h3>
-            <p class="step__text">Três caminhos lado a lado. O curso focado permite mostrar uma tarefa concreta. O kit é mais rápido de testar, mas orienta menos. A escolha é sua, e a ideia original continua guardada.</p>
+        <div class="make__view">
+          <p class="sys sys--dim make__status" aria-hidden="true"><span data-make-state>COMPILANDO CAPA</span><span data-make-pct>0%</span></p>
+          <span class="book__shadow" aria-hidden="true"></span>
+          <div class="book" aria-hidden="true">
+            <div class="book__face book__front"><canvas class="book__cover"></canvas></div>
+            <div class="book__face book__back"></div>
+            <div class="book__face book__spine"><span>ÓRBITA</span></div>
+            <div class="book__face book__pages"></div>
+            <div class="book__face book__top"></div>
+            <div class="book__face book__bottom"></div>
           </div>
-          <div class="win" data-step="02 / versões">
-            <div class="win__bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="win__file" aria-hidden="true">02 / versões</span>
-              <span class="tag">Exemplo ilustrativo</span>
-              <button class="replay win__replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever</button>
+          <ol class="lessons" aria-label="Aulas do curso de exemplo">
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 01</span><strong class="lesson__title">A olho nu</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">04:12</span></span>
+            </li>
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 02</span><strong class="lesson__title">Os planetas</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">06:38</span></span>
+            </li>
+            <li class="lesson">
+              <span class="lesson__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="lesson__body"><span class="lesson__num">AULA 03</span><strong class="lesson__title">As fases da Lua</strong></span>
+              <span class="lesson__side"><span class="lesson__wave" aria-hidden="true"></span><span class="lesson__time">05:04</span></span>
+            </li>
+          </ol>
+          <ol class="pipe" aria-label="Etapas da criação">
+            <li><span class="pipe__box" aria-hidden="true"></span>Roteiro</li>
+            <li><span class="pipe__box" aria-hidden="true"></span>Voz</li>
+            <li><span class="pipe__box" aria-hidden="true"></span>Edição</li>
+          </ol>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · VENDAS: a vitrine. A camada escura (esqueleto) é clonada desta pelo js/sell.js -->
+    <section class="sell" id="vendas" data-chapter="04" data-label="VENDAS" data-rain=".2" aria-labelledby="sell-title">
+      <div class="sell__stage">
+        <div class="sell__layer sell__layer--light">
+          <div class="sell__copy">
+            <p class="sys"><span class="sys__dot"></span>04 <span class="sys__sep">/</span> VENDAS</p>
+            <h2 class="display" id="sell-title" data-decode><span class="l1">Sua</span><span class="l2">vitrine.</span></h2>
+            <p class="lead">O Código Viral monta a página com a cara do seu negócio e mostra, um passo por vez, como conectar o pagamento e conferir se deu certo.</p>
+          </div>
+          <div class="sell__view">
+            <div class="browser" aria-hidden="true">
+              <div class="browser__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">orbita.exemplo</span></div>
+              <div class="site">
+                <div class="site__nav"><span class="site__logo"><i></i>Órbita</span><span class="site__links"><span>Aulas</span><span>Sobre</span><span>Entrar</span></span></div>
+                <div class="site__hero">
+                  <div class="site__text">
+                    <span class="site__kicker">CURSO ONLINE</span>
+                    <span class="site__h">Aprenda a ler o céu.</span>
+                    <span class="site__p">Astronomia para iniciantes, em aulas curtas e narradas.</span>
+                    <span class="site__btn">Quero começar</span>
+                  </div>
+                  <div class="site__art"><span class="site__planet"></span></div>
+                </div>
+                <div class="site__row"><span class="site__chip">3 aulas</span><span class="site__chip">Narradas</span><span class="site__chip">No celular</span></div>
+              </div>
             </div>
-            <div class="win__body ver">
-              <p class="win__hud fx" style="--d:.1">Escolha uma versão para testar</p>
-              <ul class="ver__list">
-                <li class="ver__card fx" style="--d:.3"><span class="ver__tag">Ideia original · guardada</span><strong>Curso amplo de Excel</strong><span class="ver__txt">Do básico ao avançado, para qualquer pessoa.</span></li>
-                <li class="ver__card ver__card--pick fx" style="--d:.55">
-                  <span class="ver__sel on" style="--d:2" aria-hidden="true"></span>
-                  <span class="ver__tag">Versão focada</span><strong>Excel para processos seletivos</strong><span class="ver__txt">Treino para a tarefa que cai no teste.</span>
-                  <span class="ver__chosen on" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>Escolhida</span>
-                  <span class="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg></span>
-                </li>
-                <li class="ver__card fx" style="--d:.8"><span class="ver__tag">Mais rápido de testar</span><strong>Kit de exercícios com gabarito</strong><span class="ver__txt">Sai rápido, mas orienta menos.</span></li>
+            <div class="pay">
+              <p class="pay__title">Pagamento</p>
+              <p class="pay__sub">Kiwify para cursos e arquivos. Mercado Pago para produtos físicos.</p>
+              <ul class="pay__list">
+                <li class="pay__item" data-pay><span class="pay__icon pay__icon--pix" aria-hidden="true">PIX</span><span class="pay__name">Pix<small data-pay-state>Aguardando</small></span><span class="pay__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
+                <li class="pay__item" data-pay><span class="pay__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span class="pay__name">Cartão<small data-pay-state>Aguardando</small></span><span class="pay__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></li>
               </ul>
             </div>
+            <p class="sys sell__hud" aria-hidden="true"><span data-sell-state>PÁGINA PRONTA</span><span data-sell-pct>100%</span></p>
           </div>
         </div>
-
-        <!-- 03 · aula -->
-        <div class="step" data-n="3">
-          <div class="step__copy" id="passo-3">
-            <p class="step__num">03 <span class="sys__sep">/</span> AULA</p>
-            <h3 class="step__title">“Vamos começar por uma aula.”</h3>
-            <p class="step__text">O projeto vira uma planilha com pedidos repetidos e um exercício de verdade. Vêm juntos a aula piloto, a planilha e o gabarito. Você decide se a aula é narrada sem rosto ou gravada por você.</p>
-          </div>
-          <div class="win" data-step="03 / aula">
-            <div class="win__bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="win__file" aria-hidden="true">03 / aula</span>
-              <span class="tag">Exemplo ilustrativo</span>
-              <button class="replay win__replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever</button>
-            </div>
-            <div class="win__body sheet">
-              <p class="sheet__task fx" style="--d:.1"><span class="sheet__k">Exercício</span>Encontre os pedidos repetidos sem apagar o original.</p>
-              <table class="sheet__t">
-                <caption class="vh">Planilha de pedidos do exemplo. Os pedidos 1043 e 1042 aparecem duas vezes.</caption>
-                <thead>
-                  <tr class="sheet__cols" aria-hidden="true"><td></td><td>A</td><td>B</td><td>C</td></tr>
-                  <tr><td class="sheet__n" aria-hidden="true">1</td><th scope="col">Pedido</th><th scope="col">Cliente</th><th scope="col">Valor</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td class="sheet__n" aria-hidden="true">2</td><td>1041</td><td>Marina</td><td>R$ 89,90</td></tr>
-                  <tr><td class="sheet__n" aria-hidden="true">3</td><td>1042</td><td>Paulo</td><td>R$ 45,00</td></tr>
-                  <tr><td class="sheet__n" aria-hidden="true">4</td><td>1043</td><td>Júlia</td><td>R$ 120,00</td></tr>
-                  <tr><td class="sheet__n" aria-hidden="true">5</td><td>1044</td><td>Caio</td><td>R$ 64,50</td></tr>
-                  <tr class="sheet__dup" style="--d:1.2"><td class="sheet__n" aria-hidden="true">6</td><td>1043</td><td>Júlia</td><td>R$ 120,00 <span class="sheet__flag">repetido</span></td></tr>
-                  <tr><td class="sheet__n" aria-hidden="true">7</td><td>1045</td><td>Lia</td><td>R$ 30,00</td></tr>
-                  <tr class="sheet__dup" style="--d:1.9"><td class="sheet__n" aria-hidden="true">8</td><td>1042</td><td>Paulo</td><td>R$ 45,00 <span class="sheet__flag">repetido</span></td></tr>
-                </tbody>
-              </table>
-              <div class="sheet__foot fx" style="--d:2.5">
-                <ul class="sheet__mats" aria-label="Materiais da aula"><li>Aula piloto</li><li>Planilha</li><li>Gabarito</li></ul>
-                <button class="mode" type="button" aria-pressed="false" aria-label="Aula gravada pelo professor">
-                  <span class="mode__opt mode__opt--a">Narração sem rosto</span>
-                  <span class="mode__track" aria-hidden="true"><i></i></span>
-                  <span class="mode__opt mode__opt--b">Aula gravada</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 04 · página -->
-        <div class="step" data-n="4">
-          <div class="step__copy" id="passo-4">
-            <p class="step__num">04 <span class="sys__sep">/</span> PÁGINA</p>
-            <h3 class="step__title">“Agora dá para ver o que você vende.”</h3>
-            <p class="step__text">A planilha entra na página do curso, com uma tarefa, o que vem no curso e uma amostra. O botão de compra aponta para o link da oferta na Kiwify, primeiro em modo de teste, sem cobrança.</p>
-          </div>
-          <div class="win" data-step="04 / página">
-            <div class="win__bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="win__file" aria-hidden="true">04 / página</span>
-              <span class="tag">Exemplo ilustrativo</span>
-              <button class="replay win__replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever</button>
-            </div>
-            <div class="win__body page">
-              <span class="page__kicker fx" style="--d:.1">CURSO ONLINE</span>
-              <p class="page__h fx" style="--d:.25">Treine para o teste de Excel da sua próxima entrevista</p>
-              <div class="page__grid">
-                <div class="page__thumb pop" style="--d:.6" aria-hidden="true">
-                  <span class="page__row"><i>1041</i><i>Marina</i></span>
-                  <span class="page__row is-dup"><i>1043</i><i>Júlia</i></span>
-                  <span class="page__row"><i>1044</i><i>Caio</i></span>
-                  <span class="page__row is-dup"><i>1042</i><i>Paulo</i></span>
-                </div>
-                <ul class="page__blocks">
-                  <li class="fx" style="--d:1.1"><b>Uma tarefa</b>Ache os pedidos repetidos numa lista de verdade.</li>
-                  <li class="fx" style="--d:1.35"><b>O que vem no curso</b>Aulas práticas, planilhas e gabaritos.</li>
-                  <li class="fx" style="--d:1.6"><b>Amostra</b>Assista à aula piloto antes de comprar.</li>
-                </ul>
-              </div>
-              <div class="page__buy fx" style="--d:2">
-                <span class="page__btn">Quero treinar</span>
-                <span class="page__link"><span class="live"></span>Link da oferta na Kiwify · modo de teste, sem cobrança</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 05 · vídeo -->
-        <div class="step" data-n="5">
-          <div class="step__copy" id="passo-5">
-            <p class="step__num">05 <span class="sys__sep">/</span> VÍDEO</p>
-            <h3 class="step__title">“O primeiro vídeo já tem assunto.”</h3>
-            <p class="step__text">A mesma planilha vira um vídeo vertical: um desafio no começo, a solução no meio e um convite no fim. Ele fica em revisão até você aprovar, com destino para Reels, TikTok e Shorts.</p>
-          </div>
-          <div class="win" data-step="05 / vídeo">
-            <div class="win__bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="win__file" aria-hidden="true">05 / vídeo</span>
-              <span class="tag">Exemplo ilustrativo</span>
-              <button class="replay win__replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Rever</button>
-            </div>
-            <div class="win__body vid">
-              <div class="vid__phone pop" style="--d:.1" aria-hidden="true">
-                <div class="vid__screen">
-                  <span class="vid__rows"><i></i><i class="is-dup"></i><i></i><i></i><i class="is-dup"></i><i></i></span>
-                  <p class="vid__cap vid__cap--1">Nessa lista tem <mark>dois pedidos repetidos</mark>. Você consegue achar em dez segundos?</p>
-                  <p class="vid__cap vid__cap--2">Use <mark>Formatação Condicional › Valores Duplicados</mark> e eles acendem.</p>
-                  <p class="vid__cap vid__cap--3">Quer praticar com a <mark>planilha inteira</mark>?</p>
-                  <span class="vid__prog"><i></i></span>
-                </div>
-              </div>
-              <div class="vid__side">
-                <p class="vid__state fx" style="--d:.2"><span class="live live--amber"></span>Em revisão</p>
-                <ol class="vid__script">
-                  <li class="fx" style="--d:.4"><b>Começo</b>Nessa lista tem dois pedidos repetidos. Você consegue achar em dez segundos?</li>
-                  <li class="fx" style="--d:2.6"><b>Solução</b>Formatação Condicional, Valores Duplicados: os repetidos acendem.</li>
-                  <li class="fx" style="--d:4.8"><b>Fim</b>Quer praticar com a planilha inteira?</li>
-                </ol>
-                <ul class="vid__dest fx" style="--d:5.2" aria-label="Destinos do vídeo"><li>Reels</li><li>TikTok</li><li>Shorts</li></ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="sell__line" aria-hidden="true"><span class="sell__bits"></span></div>
       </div>
     </section>
 
-    <!-- 03 · CATÁLOGO: quatro tipos de negócio -->
-    <section class="catalog" id="catalogo" data-chapter="03" data-label="o-que-vender" aria-labelledby="cat-title">
-      <div class="sec__head">
-        <p class="sys"><span class="sys__dot"></span>03 <span class="sys__sep">/</span> O QUE VENDER</p>
-        <h2 class="h2" id="cat-title">O que você quer vender?</h2>
-        <p class="lead">A ideia vem primeiro. O formato é uma decisão que você pode rever depois de entender melhor quem compra.</p>
-      </div>
-
-      <div class="cat">
-        <div class="cat__tabs" role="tablist" aria-label="Tipos de negócio">
-          <button class="cat__tab" role="tab" id="tab-fisico" aria-controls="cat-fisico" aria-selected="true" type="button"><span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7V5a5 5 0 0 1 10 0v2M5 7h14l1 14H4z"/></svg></span>Produto físico</button>
-          <button class="cat__tab" role="tab" id="tab-info" aria-controls="cat-info" aria-selected="false" tabindex="-1" type="button"><span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span>Infoproduto</button>
-          <button class="cat__tab" role="tab" id="tab-curso" aria-controls="cat-curso" aria-selected="false" tabindex="-1" type="button"><span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 2-5 2zM8 21h8"/></svg></span>Curso</button>
-          <button class="cat__tab" role="tab" id="tab-saas" aria-controls="cat-saas" aria-selected="false" tabindex="-1" type="button"><span class="cat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></svg></span>Micro-SaaS</button>
+    <!-- 05 · DIVULGAÇÃO: uma aula vira três vídeos agendados -->
+    <section class="post" id="divulgacao" data-chapter="05" data-label="DIVULGAÇÃO" data-rain=".2" aria-labelledby="post-title">
+      <div class="post__stage">
+        <div class="post__copy">
+          <p class="sys"><span class="sys__dot"></span>05 <span class="sys__sep">/</span> DIVULGAÇÃO</p>
+          <h2 class="display" id="post-title" data-decode><span class="l1">Uma aula.</span><span class="l2">Três vídeos.</span></h2>
+          <p class="lead">Cada aula vira vídeos para Reels, TikTok e Shorts. Você revisa, escolhe os horários e autoriza o que vai ao ar.</p>
+          <ol class="slots" aria-label="Horários de publicação. Toque para ver o vídeo de cada horário.">
+            <li><button class="slot" type="button" data-slot="0" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>09h00</button></li>
+            <li><button class="slot" type="button" data-slot="1" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>14h00</button></li>
+            <li><button class="slot" type="button" data-slot="2" aria-pressed="false"><span class="slot__box" aria-hidden="true"></span>19h00</button></li>
+          </ol>
         </div>
 
-        <div class="cat__panels">
-          <div class="cat__panel is-on" role="tabpanel" id="cat-fisico" aria-labelledby="tab-fisico" tabindex="0">
-            <div class="cat__text">
-              <h3>Produtos físicos e dropshipping</h3>
-              <p class="cat__idea">Ideia de exemplo: uma mochila para quem pedala até o trabalho.</p>
-              <p>O Código Viral investiga a procura, os concorrentes, as reclamações, o fornecedor, o prazo e o custo total. Depois calcula quanto sobra depois do produto, do frete, das taxas e das devoluções.</p>
-              <p class="cat__next"><span>Próximo passo</span>Confirmar estoque e qualidade com o fornecedor.</p>
-            </div>
-            <div class="cat__card" aria-label="Ficha de produto de exemplo">
-              <div class="prod">
-                <span class="prod__img" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M22 16v-3a10 10 0 0 1 20 0v3"/><rect x="14" y="16" width="36" height="42" rx="9"/><path d="M14 32h36M24 32v8h16v-8"/></svg></span>
-                <dl class="prod__spec">
-                  <div><dt>Medidas</dt><dd>45 × 30 × 15 cm</dd></div>
-                  <div><dt>Variantes</dt><dd>Preta · Cinza</dd></div>
-                  <div><dt>Envio</dt><dd>Prazo confirmado com o fornecedor</dd></div>
-                </dl>
+        <div class="post__view">
+          <p class="sys sys--dim post__hud" aria-hidden="true"><span data-post-state>AULA SELECIONADA</span><span data-post-pct>0%</span></p>
+          <div class="lesson post__src" aria-hidden="true">
+            <span class="lesson__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="lesson__body"><span class="lesson__num">AULA 02</span><strong class="lesson__title">Os planetas</strong></span>
+            <span class="lesson__side"><span class="lesson__wave"></span><span class="lesson__time">06:38</span></span>
+          </div>
+          <ul class="phones" aria-label="Vídeos curtos gerados da aula Os planetas">
+            <li class="phone" data-phone="0">
+              <div class="phone__screen phone__screen--rings">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">TikTok</span></span>
+                <p class="phone__cap">De que são feitos os <mark>anéis</mark>?</p>
+                <span class="phone__tag">Agendado · 09h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
               </div>
-              <dl class="calc">
-                <div><dt>Preço de venda</dt><dd>R$ 249,00</dd></div>
-                <div><dt>Produto</dt><dd>− R$ 118,00</dd></div>
-                <div><dt>Frete</dt><dd>− R$ 32,00</dd></div>
-                <div><dt>Taxas</dt><dd>− R$ 17,40</dd></div>
-                <div><dt>Devoluções estimadas</dt><dd>− R$ 9,90</dd></div>
-                <div class="calc__total"><dt>Quanto sobra</dt><dd>R$ 71,70</dd></div>
-              </dl>
-              <p class="cat__note">Valores de exemplo</p>
-            </div>
-          </div>
-
-          <div class="cat__panel" role="tabpanel" id="cat-info" aria-labelledby="tab-info" tabindex="0">
-            <div class="cat__text">
-              <h3>Infoprodutos</h3>
-              <p class="cat__idea">Ideia de exemplo: uma planilha de precificação para confeiteiras.</p>
-              <p>Compara o que já existe de graça com a dificuldade de quem vende por encomenda. Monta o arquivo editável com uma receita preenchida, o cálculo por unidade e as instruções. Também serve para e-books, guias, modelos e kits.</p>
-              <p class="cat__next"><span>Próximo passo</span>Testar a planilha com uma receita de verdade.</p>
-            </div>
-            <div class="cat__card" aria-label="Planilha de exemplo">
-              <p class="mini__title">Bolo de pote · 10 unidades</p>
-              <dl class="calc">
-                <div><dt>Farinha</dt><dd>R$ 6,20</dd></div>
-                <div><dt>Ovos</dt><dd>R$ 7,80</dd></div>
-                <div><dt>Leite condensado</dt><dd>R$ 15,60</dd></div>
-                <div><dt>Embalagens</dt><dd>R$ 12,00</dd></div>
-                <div><dt>Total da receita</dt><dd>R$ 41,60</dd></div>
-                <div class="calc__total"><dt>Custo por unidade</dt><dd>R$ 4,16</dd></div>
-              </dl>
-              <ul class="chips"><li>Arquivo editável</li><li>Receita preenchida</li><li>Instruções</li></ul>
-              <p class="cat__note">Valores de exemplo</p>
-            </div>
-          </div>
-
-          <div class="cat__panel" role="tabpanel" id="cat-curso" aria-labelledby="tab-curso" tabindex="0">
-            <div class="cat__text">
-              <h3>Cursos com ou sem rosto</h3>
-              <p class="cat__idea">Módulos, aulas, exercícios, materiais de apoio e uma aula piloto.</p>
-              <p>Sem aparecer, você usa gravação de tela, animação, voz autorizada e legendas. Se preferir gravar, envia o material bruto, e ele volta com cortes, áudio tratado, capítulos e exemplos.</p>
-              <p class="cat__next"><span>Próximo passo</span>Aprovar a aula piloto antes de produzir o resto.</p>
-            </div>
-            <div class="cat__card" aria-label="Estrutura de curso de exemplo">
-              <ol class="mods">
-                <li><span>Módulo 1</span>Primeiros passos<em>3 aulas</em></li>
-                <li><span>Módulo 2</span>Exercícios guiados<em>4 aulas</em></li>
-                <li><span>Módulo 3</span>Projeto final<em>2 aulas</em></li>
-              </ol>
-              <p class="pilot"><span class="live live--amber"></span>Aula piloto · aguardando sua aprovação</p>
-              <div class="ways">
-                <p><b>Sem aparecer</b>Tela gravada, animação, voz autorizada e legendas.</p>
-                <p><b>Gravando</b>Você envia o bruto. Voltam cortes, áudio, capítulos e exemplos.</p>
+            </li>
+            <li class="phone" data-phone="1">
+              <div class="phone__screen phone__screen--mars">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">Reels</span></span>
+                <p class="phone__cap">Por que Marte é <mark>vermelho</mark>?</p>
+                <span class="phone__tag">Agendado · 14h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
               </div>
-            </div>
-          </div>
-
-          <div class="cat__panel" role="tabpanel" id="cat-saas" aria-labelledby="tab-saas" tabindex="0">
-            <div class="cat__text">
-              <h3>Micro-SaaS</h3>
-              <p class="cat__idea">Ideia de exemplo: um aplicativo que ajuda barbearias a preencher horários vagos.</p>
-              <p>Estuda como elas resolvem isso hoje, as alternativas pagas e o custo por usuário. Testa a tarefa à mão, desenha uma solução própria e cria uma primeira versão que funciona, quando o ambiente permitir.</p>
-              <p class="cat__next"><span>Próximo passo</span>Resolver a tarefa à mão com uma barbearia antes de programar.</p>
-            </div>
-            <div class="cat__card" aria-label="Agenda de exemplo">
-              <p class="mini__title">Agenda de terça</p>
-              <ol class="agenda">
-                <li><span>09:00</span>Corte · confirmado</li>
-                <li class="is-filled"><span>10:00</span>Horário vago, preenchido pela lista de espera</li>
-                <li><span>11:00</span>Barba · confirmado</li>
-                <li class="is-filled"><span>14:00</span>Horário vago, preenchido pela lista de espera</li>
-              </ol>
-              <p class="pilot"><span class="live"></span>Tarefa concluída: 2 horários preenchidos</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 · OPERAÇÃO: da página ao primeiro pedido -->
-    <section class="ops" id="operacao" data-chapter="04" data-label="do-site-ao-pedido" aria-labelledby="ops-title">
-      <div class="sec__head">
-        <p class="sys"><span class="sys__dot"></span>04 <span class="sys__sep">/</span> DO SITE AO PEDIDO</p>
-        <h2 class="h2" id="ops-title">Da página ao primeiro pedido.</h2>
-        <p class="lead">Você recebe uma orientação por vez. Quando chega a hora de conectar alguma coisa, o Código Viral mostra o que fazer e como conferir se deu certo.</p>
-      </div>
-
-      <div class="ops__grid">
-        <article class="op" id="op-pagina">
-          <p class="op__num">A</p>
-          <h3>A página que você cria</h3>
-          <p>A oferta define o título, a demonstração, os benefícios, as dúvidas, o preço, o suporte e o botão de compra. Você revisa uma prévia que funciona no celular, com a cara do seu negócio, antes de configurar o pagamento.</p>
-          <ul class="checks" aria-label="Partes da página">
-            <li>Título</li><li>Demonstração</li><li>Benefícios</li><li>Dúvidas</li><li>Preço</li><li>Suporte</li><li>Botão de compra</li>
+            </li>
+            <li class="phone" data-phone="2">
+              <div class="phone__screen phone__screen--eclipse">
+                <span class="phone__art" aria-hidden="true"></span>
+                <span class="phone__top" aria-hidden="true"><span class="phone__bar"><i></i></span><span class="phone__net">Shorts</span></span>
+                <p class="phone__cap">Como nasce um <mark>eclipse</mark>?</p>
+                <span class="phone__tag">Agendado · 19h00</span>
+                <canvas class="phone__render" aria-hidden="true"></canvas>
+              </div>
+            </li>
           </ul>
-          <p class="op__note">Hospedar e publicar a página são etapas separadas.</p>
-        </article>
-
-        <article class="op" id="op-pagamento">
-          <p class="op__num">B</p>
-          <h3>Pagamento e entrega</h3>
-          <p>Comece pelo link de pagamento quando ele resolver. Integre a loja quando precisar de quantidade, variante, frete, endereço ou confirmação. Pagamento confirmado libera o acesso, o arquivo, o plano ou o pedido ao fornecedor.</p>
-          <dl class="routes">
-            <div><dt>Cursos e arquivos digitais</dt><dd>Kiwify</dd></div>
-            <div><dt>Produtos físicos e dropshipping</dt><dd>Mercado Pago</dd></div>
-            <div><dt>Micro-SaaS</dt><dd>Conferir recorrência e liberação de acesso</dd></div>
-          </dl>
-          <p class="op__note">Essa escolha é do seu negócio. Este site vende o próprio Código Viral pela Kiwify.</p>
-        </article>
-
-        <article class="op" id="op-divulgacao">
-          <p class="op__num">C</p>
-          <h3>Divulgação orgânica</h3>
-          <p>Pesquisa tendências, perguntas e objeções do seu nicho. Cada tema vira roteiro, cenas, narração, edição, legendas, capa e texto para Reels, TikTok e YouTube Shorts.</p>
-          <div class="trio" aria-hidden="true">
-            <span class="trio__ph"><i>Reels</i></span><span class="trio__ph"><i>TikTok</i></span><span class="trio__ph"><i>Shorts</i></span>
-          </div>
-          <ol class="week" aria-label="Calendário de exemplo com horários que você escolhe">
-            <li><b>Seg</b>09h</li><li><b>Ter</b>·</li><li><b>Qua</b>19h</li><li><b>Qui</b>·</li><li><b>Sex</b>12h</li>
-          </ol>
-          <p class="op__note">Os horários são você que define.</p>
-        </article>
-
-        <article class="op" id="op-controle">
-          <p class="op__num">D</p>
-          <h3>Controle e aprendizado</h3>
-          <p>Produza em lotes, revise, agende só com a sua autorização, pause e retome. Quando os números estiverem disponíveis, acompanhe retenção, cliques, compras, devoluções e margem.</p>
-          <ol class="flow" aria-label="Rotina de publicação">
-            <li>Produzir em lote</li><li>Revisar</li><li>Agendar com sua autorização</li><li>Pausar ou retomar</li>
-          </ol>
-          <p class="op__tip"><b>Muitos cliques e poucas compras?</b> Revise a oferta e o checkout antes de simplesmente postar mais.</p>
-          <p class="op__note">Publicar sem parar depende de contas, permissões, créditos e uma rotina configurada.</p>
-        </article>
+          <span class="cross cross--tl" aria-hidden="true"></span>
+          <span class="cross cross--tr" aria-hidden="true"></span>
+          <span class="cross cross--bl" aria-hidden="true"></span>
+          <span class="cross cross--br" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
-    <!-- 05 · OFERTA: o que chega depois da compra -->
-    <section class="offer" id="oferta" data-chapter="05" data-label="o-que-voce-recebe" aria-labelledby="offer-title">
-      <div class="sec__head">
-        <p class="sys"><span class="sys__dot"></span>05 <span class="sys__sep">/</span> O QUE VOCÊ RECEBE</p>
-        <h2 class="h2" id="offer-title">O que chega depois da compra?</h2>
-        <p class="lead">Você recebe o arquivo do Código Viral e um guia para começar. Abra o assistente compatível e conte sua ideia em uma frase.</p>
-      </div>
+    <!-- 06 · ACESSO: as quatro etapas compilam no sistema, e a oferta aparece -->
+    <section class="access" id="acesso" data-chapter="06" data-label="ACESSO" data-rain=".3" aria-labelledby="access-title">
+      <div class="access__pin">
+        <div class="access__stage">
+          <div class="access__copy">
+            <p class="sys"><span class="sys__dot"></span>06 <span class="sys__sep">/</span> ACESSO</p>
+            <h2 class="display" id="access-title" data-decode><span class="l1">Seu próximo</span><span class="l2">projeto.</span></h2>
+            <p class="lead">Da primeira ideia ao primeiro post. O mesmo projeto guarda as decisões, e você retoma de onde parou.</p>
+          </div>
 
-      <div class="offer__card">
-        <div class="offer__get">
-          <div class="file">
-            <span class="file__ico" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M6 2h24l12 12v40H6z"/><path d="M30 2v12h12"/><path class="file__code" d="M19 30l-5 5 5 5M29 30l5 5-5 5"/></svg></span>
-            <div>
-              <p class="file__name">Arquivo do Código Viral</p>
-              <p class="file__sub">+ guia de uso</p>
+          <div class="access__view" aria-hidden="true">
+            <p class="sys sys--dim access__hud"><span data-access-state>COMPILANDO SISTEMA</span><span data-access-pct>0%</span></p>
+            <canvas class="access__canvas"></canvas>
+            <div class="logo3d">
+              <div class="logo3d__body"></div>
             </div>
+            <p class="access__tag"><span class="access__tag-dot"></span><span data-access-tag>SISTEMA PRONTO</span></p>
+            <ol class="build">
+              <li class="build__line"><span class="build__st">[    ]</span>~/02_pesquisa</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/03_criacao</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/04_vendas</li>
+              <li class="build__line"><span class="build__st">[    ]</span>~/05_divulgacao</li>
+            </ol>
+            <span class="cross cross--tl"></span>
+            <span class="cross cross--tr"></span>
+            <span class="cross cross--bl"></span>
+            <span class="cross cross--br"></span>
           </div>
-          <p class="sys sys--dim offer__tbd">Prévia · aqui entram a imagem do arquivo real e a primeira página do guia</p>
-
-          <h3 class="offer__h">Primeira etapa do guia</h3>
-          <ol class="guide">
-            <li><span>1</span>Abra o assistente de IA compatível.</li>
-            <li><span>2</span>Envie o arquivo do Código Viral.</li>
-            <li><span>3</span>Conte sua ideia em uma frase.</li>
-          </ol>
-
-          <h3 class="offer__h">O que você pode produzir com ele</h3>
-          <ul class="make">
-            <li>A pesquisa da sua ideia</li>
-            <li>O produto: curso, arquivo, loja ou aplicativo</li>
-            <li>A página de vendas</li>
-            <li>Os vídeos para divulgar</li>
-          </ul>
         </div>
+      </div>
 
-        <div class="offer__buy">
-          <p class="sys sys--dim">CÓDIGO VIRAL</p>
-          <p class="offer__price"><span class="offer__val">Preço a definir</span></p>
-          <dl class="facts">
-            <div><dt>Parcelamento</dt><dd>A definir</dd></div>
-            <div><dt>Cobrança</dt><dd>A definir</dd></div>
-            <div><dt>Acesso</dt><dd>A definir</dd></div>
-            <div><dt>Suporte</dt><dd>A definir</dd></div>
-            <div><dt>Atualizações</dt><dd>A definir</dd></div>
-            <div><dt>Garantia</dt><dd>7 dias, prazo mínimo por lei</dd></div>
-          </dl>
-          <a class="btn offer__btn" href="#oferta" data-checkout>Quero o Código Viral
-            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <div class="costs">
-            <p class="costs__h">Custos fora do Código Viral</p>
-            <p>Plano do assistente de IA. Conforme o uso, também hospedagem, créditos de voz e ferramenta de agendamento.</p>
+      <div class="offer" id="oferta">
+        <div class="offer__card">
+          <div class="offer__inc">
+            <p class="sys"><span class="sys__dot"></span>O QUE VOCÊ RECEBE</p>
+            <p class="offer__get"><strong>O arquivo do Código Viral e um guia de uso.</strong> Abra o assistente de IA compatível e conte sua ideia em uma frase.</p>
+            <p class="offer__tbd-img">Prévia · aqui entram a imagem do arquivo real e a primeira etapa do guia</p>
+            <p class="sys sys--dim">O QUE VOCÊ PODE PRODUZIR COM ELE</p>
+            <ol class="offer__list">
+              <li><span class="offer__num">02</span><span><strong>Pesquisa</strong>Quem compra, o que já existe e o que testar primeiro.</span></li>
+              <li><span class="offer__num">03</span><span><strong>Criação</strong>O produto: curso, arquivo, loja ou aplicativo.</span></li>
+              <li><span class="offer__num">04</span><span><strong>Vendas</strong>A página e a orientação para conectar o pagamento.</span></li>
+              <li><span class="offer__num">05</span><span><strong>Divulgação</strong>Vídeos curtos para você revisar e agendar.</span></li>
+            </ol>
           </div>
-          <p class="sys sys--dim offer__tbd" role="status" data-checkout-msg>Prévia · preço, condições e link de compra entram quando a oferta for confirmada</p>
+          <div class="offer__buy">
+            <p class="sys sys--dim">ACESSO AO CÓDIGO VIRAL</p>
+            <p class="offer__price is-tbd"><span class="offer__cur">R$</span><span class="offer__val">A definir</span></p>
+            <a class="btn offer__btn" href="#acesso" data-checkout>Quero o Código Viral
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <p class="offer__note"><strong>Custos fora do Código Viral:</strong> o plano do assistente de IA e, conforme o uso, hospedagem, créditos de voz e ferramenta de agendamento.</p>
+            <p class="sys sys--dim offer__tbd" role="status" data-checkout-msg>Prévia · preço, parcelamento, acesso, suporte e link de compra entram quando a oferta for confirmada</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 06 · DÚVIDAS -->
-    <section class="faq" id="duvidas" data-chapter="06" data-label="duvidas" aria-labelledby="faq-title">
+    <!-- 07 · GARANTIA: seção curta, sem trava; o selo gira com a rolagem e os sete dias acendem -->
+    <section class="guard" id="garantia" data-chapter="07" data-label="GARANTIA" data-rain=".24" aria-labelledby="guard-title">
+      <div class="guard__seal" aria-hidden="true">
+        <svg class="seal" viewBox="0 0 240 240">
+          <defs><path id="seal-ring" d="M120 120m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0"/></defs>
+          <circle class="seal__outer" cx="120" cy="120" r="114"/>
+          <circle class="seal__inner" cx="120" cy="120" r="74"/>
+          <g class="seal__spin">
+            <text class="seal__ring"><textPath href="#seal-ring" textLength="574" lengthAdjust="spacing">GARANTIA · 7 DIAS · DINHEIRO DE VOLTA · GARANTIA · 7 DIAS · DINHEIRO DE VOLTA ·</textPath></text>
+          </g>
+        </svg>
+        <span class="seal__num" data-seal-num>7</span>
+        <span class="seal__unit">DIAS</span>
+      </div>
+
+      <div class="guard__copy">
+        <p class="sys"><span class="sys__dot"></span>07 <span class="sys__sep">/</span> GARANTIA</p>
+        <h2 class="display" id="guard-title" data-decode><span class="l1">Sete dias</span><span class="l2">para testar.</span></h2>
+        <p class="lead">Use o Código Viral no seu próximo projeto. Se não fizer sentido para você, peça o reembolso em até 7 dias e receba todo o valor de volta.</p>
+        <ol class="days" aria-label="Prazo da garantia: 7 dias a partir da compra">
+          <li class="day"><span>D1</span></li>
+          <li class="day"><span>D2</span></li>
+          <li class="day"><span>D3</span></li>
+          <li class="day"><span>D4</span></li>
+          <li class="day"><span>D5</span></li>
+          <li class="day"><span>D6</span></li>
+          <li class="day"><span>D7</span></li>
+        </ol>
+        <p class="guard__cmd" aria-hidden="true"><span class="guard__prompt">$</span> reembolso --prazo 7d <span class="guard__ok" data-guard-ok>garantido</span></p>
+        <p class="sys sys--dim guard__tbd">Prévia · 7 dias é o prazo mínimo do Código de Defesa do Consumidor para compras online. Ajuste se a garantia for maior.</p>
+      </div>
+    </section>
+
+    <!-- 08 · DÚVIDAS: perguntas que quebram objeções; uma aberta por vez -->
+    <section class="faq" id="duvidas" data-chapter="08" data-label="DÚVIDAS" data-rain=".18" aria-labelledby="faq-title">
       <div class="faq__head">
-        <p class="sys"><span class="sys__dot"></span>06 <span class="sys__sep">/</span> DÚVIDAS</p>
-        <h2 class="h2" id="faq-title">Antes de começar.</h2>
-        <p class="faq__count" aria-live="polite"><span class="faq__bar" aria-hidden="true"><i></i></span><span data-faq-count>0/4</span> respondidas</p>
+        <p class="sys"><span class="sys__dot"></span>08 <span class="sys__sep">/</span> DÚVIDAS</p>
+        <h2 class="display" id="faq-title" data-decode><span class="l1">Antes de</span><span class="l2">entrar.</span></h2>
+        <p class="lead">As perguntas que quase todo mundo faz antes de começar.</p>
+        <p class="faq__count" aria-live="polite"><span class="faq__bar" aria-hidden="true"><i></i></span><span data-faq-count>0/6</span> resolvidas</p>
       </div>
 
       <div class="faq__list">
         <details class="qa" name="faq">
           <summary><span class="qa__id" aria-hidden="true">01</span><span class="qa__q">Preciso ter uma ideia pronta?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Não. Uma frase já serve: “quero vender algo para donos de gatos” é um bom ponto de partida. O Código Viral faz perguntas para entender o problema e compara caminhos parecidos. Se outra direção fizer mais sentido, ele explica o motivo. A escolha continua sendo sua.</p></div>
+          <div class="qa__a"><p>Uma frase já serve. “Quero vender algo para donos de gatos” já é um ponto de partida. O Código Viral faz perguntas para entender o problema e compara caminhos próximos. Se outra direção fizer mais sentido, ele explica o motivo. A escolha continua sendo sua.</p></div>
         </details>
         <details class="qa" name="faq">
           <summary><span class="qa__id" aria-hidden="true">02</span><span class="qa__q">Preciso aparecer ou pagar anúncios?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Não. Você pode usar narração, demonstrações e animações, ou gravar e enviar o material bruto. A estratégia começa com conteúdo orgânico. Alcance, vendas e retorno dependem da oferta, da execução e da resposta do público.</p></div>
+          <div class="qa__a"><p>Não precisa aparecer: dá para usar narração, demonstrações e animações. Se preferir, você grava e envia o material bruto. A estratégia começa pelo conteúdo orgânico. Alcance, vendas e retorno dependem da oferta, da execução e da resposta do público.</p></div>
         </details>
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">03</span><span class="qa__q">Funciona no celular? Preciso pagar outras ferramentas?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a">
-            <p class="qa__rev"><span class="live live--amber"></span>Resposta em revisão</p>
-            <p>Estamos testando o que funciona no celular e no computador. Algumas tarefas podem pedir computador, plano de IA, hospedagem, créditos de voz, conta em rede social ou ferramenta de agendamento. A lista completa, com exemplos, entra aqui antes do lançamento.</p>
-          </div>
+          <summary><span class="qa__id" aria-hidden="true">03</span><span class="qa__q">Preciso saber programar?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Não. Você conversa com o assistente de IA em português, e o Código Viral mostra uma orientação por vez. Quando chega a hora de conectar alguma coisa, ele explica o que fazer e como conferir se deu certo.</p></div>
         </details>
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">04</span><span class="qa__q">Ele publica sozinho?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Você escolhe os canais, os horários e o que autoriza. A publicação automática depende das conexões e de uma rotina ativa. Sem essa configuração, os conteúdos ficam prontos para você revisar e publicar à mão.</p></div>
+          <summary><span class="qa__id" aria-hidden="true">04</span><span class="qa__q">Funciona no celular? Preciso pagar outras ferramentas?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>O Código Viral é usado dentro de um assistente de IA, com plano contratado à parte. Algumas tarefas podem pedir computador, hospedagem, créditos de voz, conta nas redes ou ferramenta de agendamento.</p><p class="sys sys--dim">Resposta em revisão · a lista do que foi testado em cada ambiente entra aqui</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">05</span><span class="qa__q">Ele publica sozinho?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Você escolhe os canais, os horários e o que autoriza. A publicação automática depende das conexões e de uma rotina ativa. Sem essa configuração, os vídeos ficam prontos para você revisar e publicar.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">06</span><span class="qa__q">E se eu não gostar?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Você tem 7 dias de garantia. Peça o reembolso dentro desse prazo e receba todo o valor de volta.</p></div>
         </details>
       </div>
     </section>
 
-    <!-- 07 · FECHAMENTO: o personagem volta -->
-    <section class="end" id="comecar" data-chapter="07" data-label="comecar" aria-labelledby="end-title">
-      <div class="end__art">
-        <canvas class="rain rain--end" aria-hidden="true"></canvas>
-        <svg class="mascot mascot--end" viewBox="0 0 200 210" aria-hidden="true">
-          <circle class="mascot__ticks" cx="100" cy="100" r="92"/>
-          <circle class="mascot__disc" cx="100" cy="100" r="78" fill="url(#mgFill)"/>
-          <g class="mascot__fig">
-            <path fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
-            <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
-            <g class="mascot__look"><g class="mascot__eyes" filter="url(#mgGlow)">
-              <rect x="78" y="102" width="13" height="4.5" rx="2.25"/><circle cx="100" cy="104.25" r="2.6"/><rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
-            </g></g>
-          </g>
-          <g clip-path="url(#mgClip)"><g transform="skewX(-18)"><rect class="mascot__shine" x="-40" y="0" width="36" height="210" fill="url(#mgShine)"/></g></g>
-        </svg>
-      </div>
+    <!-- 09 · INICIAR: fecha o círculo com a última linha do código do capítulo 01 -->
+    <section class="end" id="iniciar" data-chapter="09" data-label="INICIAR" data-rain=".4" aria-labelledby="end-title">
       <div class="end__main">
-        <p class="end__prompt" aria-hidden="true"><span class="term__p">&gt;</span> <span class="end__cur"></span></p>
-        <h2 class="h2 end__title" id="end-title">Qual ideia você está adiando?</h2>
-        <p class="lead end__lead">Arquivo do Código Viral e guia de uso. Preço a definir.</p>
+        <p class="end__code" aria-hidden="true"><span class="end__typed" data-end-code></span><span class="end__cur"></span></p>
+        <h2 class="display end__title" id="end-title" data-decode><span class="l1">Qual ideia você</span><span class="l2">está adiando?</span></h2>
+        <p class="lead end__lead">Uma frase já serve para começar. Da primeira ideia ao primeiro post, sem precisar aparecer.</p>
         <a class="btn end__btn" href="#oferta" data-checkout>Quero o Código Viral
           <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <ul class="end__links">
-          <li><a href="#" data-tbd>Suporte</a></li>
-          <li><a href="#" data-tbd>Termos de uso</a></li>
-          <li><a href="#" data-tbd>Privacidade</a></li>
-        </ul>
+        <p class="sys sys--dim end__meta">7 dias de garantia <span class="sys__sep">·</span> Plano de IA à parte</p>
+        <p class="end__links"><a href="#" data-tbd>Suporte</a><a href="#" data-tbd>Termos de uso</a><a href="#" data-tbd>Privacidade</a></p>
       </div>
     </section>
   </main>
@@ -640,9 +499,9 @@
         <span>Código Viral</span>
       </a>
       <ul class="foot__links">
-        <li><a href="#" data-tbd>Suporte</a></li>
         <li><a href="#" data-tbd>Termos de uso</a></li>
         <li><a href="#" data-tbd>Política de privacidade</a></li>
+        <li><a href="#" data-tbd>Suporte</a></li>
       </ul>
     </div>
     <div class="foot__legal">
@@ -653,19 +512,24 @@
     </div>
   </footer>
 
-  <nav class="chapbar" aria-label="Seção atual">
-    <span class="chapbar__path"><span class="chapbar__host">codigo-viral:</span>~/<b data-chap-num>01</b>_<span data-chap-label>inicio</span><span class="chapbar__cur" aria-hidden="true"></span></span>
+  <nav class="chapbar" aria-label="Capítulo atual">
+    <span class="chapbar__path"><span class="chapbar__host">codigo-viral:</span>~/<b data-chap-num>01</b>_<span data-chap-label>INÍCIO</span><span class="chapbar__cur" aria-hidden="true"></span></span>
     <span data-chap-cue>ROLE ↓</span>
   </nav>
 
   <script src="js/viewport.js"></script>
-  <script src="js/core.js"></script>
-  <script src="js/hero.js"></script>
-  <script src="js/mask.js"></script>
-  <script src="js/demo.js"></script>
-  <script src="js/catalog.js"></script>
+  <script src="js/face.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/ideas.js"></script>
+  <script src="js/make.js"></script>
+  <script src="js/sell.js"></script>
+  <script src="js/post.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/guard.js"></script>
   <script src="js/faq.js"></script>
+  <script src="js/end.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/matrix.js"></script>
   <script src="js/track.js"></script>
 </body>
 </html>

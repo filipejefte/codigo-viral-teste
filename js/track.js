@@ -1,12 +1,13 @@
-/* Medição e checkout.
-   Eventos separados (briefing, página 8): início da demonstração, oferta vista e clique
-   no botão de compra. A visita é o PageView do próprio Meta Pixel, e a compra confirmada
-   vem da Kiwify. Os eventos vão para window.dataLayer e, se o Pixel estiver instalado,
-   para fbq. Nenhum Pixel nem UTMify está instalado nesta prévia.
+/* Medição e checkout (briefing, página 8).
+   Eventos separados: início da demonstração, oferta vista e clique no botão de compra.
+   A visita é o PageView do próprio Meta Pixel, e a compra confirmada vem da Kiwify.
+   Os eventos vão para window.dataLayer e, se o Pixel estiver instalado, para fbq.
+   Nenhum Pixel nem UTMify está instalado nesta prévia.
 
-   Checkout: o link fica na <meta name="cv:checkout"> do index.html. Vazio = prévia,
-   o botão da oferta só mostra o aviso. Com link, os parâmetros de origem da visita
-   (utm_*, src, sck, fbclid...) seguem junto para a Kiwify. */
+   Checkout: o link fica na <meta name="cv:checkout"> do index.html. Vazio = prévia:
+   o botão da oferta mostra o aviso (js/access.js) e o do fechamento leva até a oferta.
+   Com link, os parâmetros de origem da visita (utm_*, src, sck, fbclid...) seguem
+   junto para a Kiwify. */
 (function () {
   const CV = window.CV = window.CV || {};
   const sent = new Set();
@@ -26,7 +27,7 @@
     }, { threshold });
     io.observe(el);
   };
-  seen('#demo', 'demo_start', .15);
+  seen('#entrar', 'demo_start', .3);
   seen('#oferta .offer__card', 'offer_view', .35);
 
   const meta = document.querySelector('meta[name="cv:checkout"]');
@@ -40,18 +41,11 @@
     } catch (e) { return u; }
   }
 
-  const msg = document.querySelector('[data-checkout-msg]');
   document.querySelectorAll('[data-checkout]').forEach(a => {
     if (url) a.href = withOrigin(url);
-    a.addEventListener('click', e => {
+    a.addEventListener('click', () => {
       const sec = a.closest('section');
       CV.track('checkout_click', { place: sec ? sec.id : '' });
-      if (url) return;
-      // prévia: o botão do fechamento leva até a oferta; o da oferta avisa
-      if (!a.closest('#oferta')) return;
-      e.preventDefault();
-      const text = 'Prévia · o link de compra entra quando a oferta for confirmada';
-      if (msg) { if (CV.decode) CV.decode(msg, text, 480); else msg.textContent = text; }
     });
   });
 })();
