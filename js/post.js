@@ -135,7 +135,7 @@
     const span = r.height - innerHeight;
     pT = span > 0 ? clamp(-r.top / span) : 0;
     // rolar de novo devolve o comando para a rolagem
-    if (manual !== null && !reduce && Math.abs(pT - manualAt) > .05) manual = null;
+    if (manual !== null && !reduce && !CV.short && Math.abs(pT - manualAt) > .05) manual = null;
   }
   const still = () => draw(1, 2, false);
 
@@ -167,9 +167,16 @@
     draw(pN, 0, false);
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
+    const S = CV.scene(sec.querySelector('.post__stage'), 6000, sec.querySelector('.post__copy'));
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
+        if (S.on) {
+          const was = pT;
+          pT = S.p(now);
+          // tocar de novo devolve o comando para a animação
+          if (manual !== null && pT < was - .05) manual = null;
+        }
         pN += (pT - pN) * CV.k;
         draw(pN, (now - t0) / 1000, true);
       }

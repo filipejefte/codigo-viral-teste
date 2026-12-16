@@ -135,7 +135,10 @@
     draw(pN);
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
-    const loop = () => {
+    // no celular: para com a página pronta e o pagamento conectado, antes de o escuro voltar
+    const S = CV.scene(stage, 4500, light.querySelector('.sell__copy'), .8);
+    const loop = now => {
+      if (visible && S.on) pT = S.p(now);
       if (visible && Math.abs(pT - pN) > .0003) {
         pN += (pT - pN) * CV.k;
         draw(pN);

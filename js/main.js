@@ -148,9 +148,11 @@
   }
 
   /* Movimento completo: cena presa, o rosto muda com a rolagem */
-  let facesVisible = false;
+  let facesVisible = false, facesScene = null;
   if (!reduce) {
     new IntersectionObserver(es => { facesVisible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(faces);
+    // no celular: cinco frases em dez segundos, cerca de dois segundos cada
+    facesScene = CV.scene(faces.querySelector('.faces__stage'), 10000, view);
     if (matchMedia('(hover: hover)').matches) {
       view.addEventListener('pointermove', e => {
         const r = view.getBoundingClientRect();
@@ -268,6 +270,7 @@
             loop.n = 0;
           }
         }
+        if (facesScene && facesScene.on) pTarget = facesScene.p(now);
         pNow += (pTarget - pNow) * CV.k;
         look.x += (look.tx - look.x) * .06;
         look.y += (look.ty - look.y) * .06;

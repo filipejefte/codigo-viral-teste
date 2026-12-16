@@ -209,9 +209,11 @@
     pN = pT;
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(pin);
+    const S = CV.scene(stage, 5000, sec.querySelector('.access__copy'));
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
+        if (S.on) pT = S.p(now);
         pN += (pT - pN) * CV.k;
         tX += (tiltX - tX) * .08;
         tY += (tiltY - tY) * .08;

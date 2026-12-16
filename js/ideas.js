@@ -175,9 +175,12 @@
     pNow = pTarget;
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
+    // no celular: para na ideia escolhida, antes do túnel que leva ao capítulo seguinte
+    const S = CV.scene(sec.querySelector('.ideas__stage'), 5000, sec.querySelector('.ideas__copy'), .7);
     const t0 = performance.now();
     const loop = now => {
       if (visible) {
+        if (S.on) pTarget = S.p(now);
         pNow += (pTarget - pNow) * CV.k;
         draw(pNow, (now - t0) / 1000);
       }

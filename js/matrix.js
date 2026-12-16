@@ -383,8 +383,12 @@
   }
   setup();
 
+  let portalScene = null;
   if (!reduce) {
     if (P) {
+      // no celular o código se monta e para com o texto na tela: a passagem para
+      // dentro do código (o texto some) só existe na versão presa do computador
+      portalScene = CV.scene(P.stage, 3000, null, .4);
       new IntersectionObserver(es => {
         portalVis = es[0].isIntersecting;
         if (!portalVis) { R.boost = 0; R.boostI = 0; }
@@ -406,6 +410,7 @@
       mx.style.opacity = R.inten.toFixed(3);
       if (++n % 2 === 0) rainStep();
       if (portalVis) {
+        if (portalScene && portalScene.on) pT = portalScene.p(now);
         pN += (pT - pN) * CV.k;
         portalDraw(pN, (now - t0) / 1000);
       }

@@ -252,10 +252,12 @@
     draw(pN, 0);
     addEventListener('scroll', readProgress, { passive: true });
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '10% 0px' }).observe(sec);
+    const S = CV.scene(sec.querySelector('.make__stage'), 6000, sec.querySelector('.make__copy'));
     const t0 = performance.now();
     let n = 0;
     const loop = now => {
       if (visible) {
+        if (S.on) pT = S.p(now);
         pN += (pT - pN) * CV.k;
         // a compilação troca caracteres: 30 quadros por segundo bastam
         if (++n % 2 === 0 || pN > .3) draw(pN, (now - t0) / 1000);

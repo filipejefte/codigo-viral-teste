@@ -923,16 +923,34 @@ a { color: inherit; }
 /* notas e linhas longas: mono em caixa normal, sem a caixa alta dos rótulos curtos */
 .sys.offer__tbd, .sys.guard__tbd, .foot__legal .sys, .sys.end__meta { text-transform: none; letter-spacing: .01em; font-size: 12px; line-height: 1.6; }
 
-/* ---------- Celular: cenas mais curtas ----------
-   No dedo, cada deslizada anda uma tela ou mais; com as alturas do computador
-   a mesma cena pedia o dobro de gestos e parecia não sair do lugar.
-   As animações seguem a proporção da cena, então terminam iguais, só que antes. */
+/* ---------- Celular: cenas curtas, rolagem normal ----------
+   No computador as cenas ficam presas na tela e andam com a rolagem. No celular
+   isso prendia o dedo por várias telas. Aqui cada cena ocupa uma tela e rola como
+   o resto da página; a animação toca sozinha quando a cena aparece (js/viewport.js,
+   CV.scene) e para no quadro final. O botão "Rever" toca de novo. */
 @media (max-width: 959px) {
-  .portal { height: 250vh; }
-  .faces { height: 540vh; }
-  .ideas { height: 340vh; }
-  .make { height: 350vh; }
-  .sell { height: 380vh; }
-  .post { height: 370vh; }
-  .access__pin { height: 250vh; }
+  .portal, .faces, .ideas, .make, .sell, .post, .access__pin { height: auto; }
+  .portal__stage, .faces__stage, .ideas__stage, .make__stage, .sell__stage, .post__stage, .access__stage {
+    position: relative; top: auto; height: 100svh;
+  }
 }
+.replay { display: none; }
+@media (max-width: 959px) {
+  .replay-host { position: relative; }
+  .replay {
+    position: absolute; top: -12px; right: 0; z-index: 7;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 8, 5, .72); color: var(--soft);
+    font: 500 12px/1 var(--f-mono); letter-spacing: .06em;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .2s, border-color .2s, transform .16s var(--ease-out);
+  }
+  .replay[hidden] { display: none; }
+  .replay svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .replay:active { transform: scale(.96); color: var(--neon); border-color: rgba(140, 255, 63, .5); }
+  .replay:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+  .faces__view .replay { top: auto; bottom: 8px; }
+  .sell__layer--light .replay { background: rgba(255, 255, 255, .7); color: var(--soft-l); border-color: var(--line-l); }
+  .sell__layer--light .replay:active { color: var(--green-l); border-color: var(--green-l); }
+}
+.rm .replay { display: none; }
