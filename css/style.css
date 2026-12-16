@@ -954,31 +954,3 @@ a { color: inherit; }
   .sell__layer--light .replay:active { color: var(--green-l); border-color: var(--green-l); }
 }
 .rm .replay { display: none; }
-
-/* ---------- Revisão de conteúdo pelo briefing (16/12) ----------
-   Só o que os textos novos pedem: título mais longo no topo, segundo botão,
-   atalho "Já tem um produto?", bloco do que se recebe e links no fechamento. */
-.hero .display { font-size: clamp(38px, 4.1vw, 66px); line-height: .96; letter-spacing: -.035em; }
-@media (min-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
-}
-.hero__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.btn--ghost { min-width: 0; padding: 8px 26px; justify-content: center; background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.btn--ghost:hover { background: rgba(140, 255, 63, .08); border-color: var(--neon); }
-.hero__alt { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--soft); }
-.hero__alt a, .end__links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.hero__alt a:hover, .end__links a:hover { color: var(--neon); text-decoration-color: var(--neon); }
-@media (max-width: 959px) {
-  .hero__btns { order: 5; margin-top: -8px; }
-  .hero__alt { order: 6; }
-}
-@media (max-width: 599px) {
-  .hero__btns { width: 100%; }
-}
-.offer__get { margin: 0; font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 46ch; }
-.offer__get strong { display: block; margin-bottom: 4px; font: 700 21px/1.2 var(--f-display); letter-spacing: -.01em; color: var(--ink); }
-.offer__tbd-img { margin: 0; font: 500 12px/1.5 var(--f-mono); color: var(--neon); }
-.offer__note strong { color: var(--ink); font-weight: 600; }
-.end__title { font-size: clamp(46px, 8vw, 128px); }
-.end__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0; font-size: 14px; }
-.end__links a { display: inline-block; padding: 10px 2px; }
