@@ -958,7 +958,7 @@ a { color: inherit; }
 /* ---------- Revisão de conteúdo pelo briefing (16/12) ----------
    Só o que os textos novos pedem: título mais longo no topo, segundo botão,
    atalho "Já tem um produto?", bloco do que se recebe e links no fechamento. */
-.hero .display { font-size: clamp(38px, 4.1vw, 66px); line-height: .96; }
+.hero .display { font-size: clamp(38px, 4.1vw, 66px); line-height: .96; letter-spacing: -.035em; }
 @media (min-width: 960px) {
   .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 }
