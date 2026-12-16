@@ -92,7 +92,7 @@
     payItems.forEach((li, i) => {
       li.classList.toggle('is-on', on[i]);
       const busy = !on[i] && up > .9 && (i === 0 || on[i - 1]);
-      payStates[i].textContent = on[i] ? 'Conectado' : busy ? 'Conectando…' : 'Aguardando';
+      payStates[i].textContent = on[i] ? (li.dataset.payDone || 'Conectado') : busy ? 'Conferindo…' : 'Aguardando';
     });
 
     // painéis
@@ -117,7 +117,7 @@
   function still() {
     layout();
     pay.style.opacity = '1';
-    payItems.forEach((li, i) => { li.classList.add('is-on'); payStates[i].textContent = 'Conectado'; });
+    payItems.forEach((li, i) => { li.classList.add('is-on'); payStates[i].textContent = li.dataset.payDone || 'Conectado'; });
     hudL.st.textContent = 'PÁGINA NO AR';
     hudL.pct.textContent = '100%';
   }

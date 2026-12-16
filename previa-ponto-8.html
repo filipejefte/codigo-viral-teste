@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prévia · ponto 8 · demonstração digitada no topo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050805">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Prévia do ponto 8: o lugar do vídeo de vendas recebe a conversa digitada do briefing. */
+    .p8-flag { position: fixed; left: 50%; top: 12px; z-index: 50; translate: -50% 0; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(4, 8, 4, .92); font: 500 12px/1 var(--f-mono); color: var(--ink); white-space: nowrap; }
+    .p8-flag a { color: var(--neon); }
+    .demo { position: relative; display: grid; gap: 16px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      background: radial-gradient(55% 75% at 78% 30%, #14361a 0%, #0a170b 55%, #050905 100%); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 0 6px rgba(140, 255, 63, .04); }
+    .demo__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
+    .demo__label { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--f-mono); letter-spacing: .14em; color: var(--neon); }
+    .demo__again { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(4, 8, 4, .7); color: var(--ink); font: 500 12.5px/1 var(--f-mono); cursor: pointer; }
+    .demo__again:hover { border-color: var(--neon); }
+    .demo__proj { position: relative; z-index: 2; display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--hair); border-radius: 12px; background: rgba(3, 7, 3, .8); }
+    .demo__proj small { font: 500 10.5px/1 var(--f-mono); letter-spacing: .14em; color: var(--soft); }
+    .demo__title { font: 700 clamp(20px, 2vw, 28px)/1.15 var(--f-display); letter-spacing: -.02em; color: var(--soft); transition: color .4s; }
+    .demo__title.is-set { color: var(--ink); }
+    .demo__chat { position: relative; z-index: 2; display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; font: 500 clamp(14px, 1.15vw, 16px)/1.45 var(--f-mono); font-variant-ligatures: none; max-width: min(30ch, 56%); }
+    .demo__chat li { min-height: 1.45em; }
+    .demo__me { color: var(--neon); }
+    .demo__me::before { content: "> "; color: var(--soft); }
+    .demo__cv { color: var(--ink); }
+    .demo__cv::before { content: "código viral: "; color: var(--soft); }
+    .demo__chat li:empty::before { content: none; }
+    .demo__cur { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; background: var(--neon); animation: cursor 1.1s steps(1) infinite; }
+    .demo .mascot { left: auto; right: -4%; top: auto; bottom: -6%; height: 74%; transform: none; opacity: .95; z-index: 1; }
+    .demo .mascot__eyes { transition: transform .25s var(--ease-out); }
+    .demo__foot { position: relative; z-index: 2; margin: 0; font: 500 12px/1.4 var(--f-mono); color: var(--soft); max-width: min(34ch, 56%); }
+    .p8-notes { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad) 120px; display: grid; gap: 14px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+    .p8-notes h2 { margin: 0; font: 700 24px/1.2 var(--f-display); color: var(--ink); }
+    .p8-notes ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+    @media (min-width: 960px) { .demo { min-height: 440px; align-content: start; } }
+    @media (max-width: 959px) { .demo { order: 3; } .demo .mascot { height: 46%; } }
+    @media (prefers-reduced-motion: reduce) { .demo__cur { animation: none; } .demo .mascot__eyes { transition: none; } }
+  </style>
+</head>
+<body>
+  <p class="p8-flag">PRÉVIA DO PONTO 8 · <a href="index.html">voltar ao site</a></p>
+
+  <main>
+    <section class="hero" id="inicio" style="padding-top: 96px">
+      <div class="hero__copy">
+        <p class="sys"><span class="sys__dot"></span>CÓDIGO VIRAL <span class="sys__sep">/</span> DA IDEIA À DIVULGAÇÃO</p>
+        <h1 class="display"><span class="l1">Tire sua ideia do papel</span><span class="l2">e coloque à venda na internet.</span></h1>
+        <p class="lead">Você traz a ideia. O Código Viral ajuda a pesquisar, criar o produto, montar a página e divulgar. Dá para começar sem aparecer.</p>
+        <a class="btn" href="index.html#entrar">Entrar no código
+          <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+        </a>
+        <p class="hero__alt">Já tem um produto? Comece pela <a href="index.html#vendas">página</a>, pela <a href="index.html#divulgacao">divulgação</a> ou pelos <a href="index.html#criacao">vídeos</a>.</p>
+      </div>
+
+      <!-- no lugar do vídeo de vendas: a primeira interação do briefing -->
+      <div class="demo" data-demo>
+        <div class="demo__top">
+          <span class="demo__label"><span class="sys__dot"></span>EXEMPLO ILUSTRATIVO</span>
+          <button class="demo__again" type="button" data-again>↻ Rever</button>
+        </div>
+        <div class="demo__proj">
+          <small>PROJETO</small>
+          <strong class="demo__title is-set" data-title>Excel para processos seletivos</strong>
+        </div>
+        <ol class="demo__chat" aria-label="Exemplo de conversa com o Código Viral">
+          <li class="demo__me" data-line>Quero criar um curso de Excel</li>
+          <li class="demo__cv" data-line>Em que situação seu aluno precisaria usar o Excel?</li>
+          <li class="demo__me" data-line>Num teste de emprego</li>
+        </ol>
+        <p class="demo__foot">Ao rolar, o mesmo projeto vira pesquisa, aula, página e vídeo.</p>
+
+        <svg class="mascot" viewBox="0 0 200 210" aria-hidden="true">
+          <defs>
+            <radialGradient id="mgFill" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#D4FF9A"/><stop offset=".5" stop-color="#86F43F"/><stop offset="1" stop-color="#3DB31A"/></radialGradient>
+            <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A1E"/><stop offset=".6" stop-color="#0C1C0E"/><stop offset="1" stop-color="#050C06"/></linearGradient>
+            <filter id="mgGlow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle class="mascot__ticks" cx="100" cy="100" r="92" fill="none"/>
+          <circle cx="100" cy="100" r="78" fill="url(#mgFill)"/>
+          <path class="mascot__body" fill="url(#mgBody)" d="M70 42 100 33l30 9 4 32 24 6-6 12h-16l-4 26 18 6 16 44-16 24H50l-16-24 16-44 18-6-4-26H48l-6-12 24-6Z"/>
+          <path class="mascot__edge" d="M42 80h116M68 118l24 34 8-14 8 14 24-34"/>
+          <g class="mascot__eyes" filter="url(#mgGlow)" data-eyes>
+            <rect x="78" y="102" width="13" height="4.5" rx="2.25"/>
+            <circle cx="100" cy="104.25" r="2.6"/>
+            <rect x="109" y="102" width="13" height="4.5" rx="2.25"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="p8-notes">
+      <h2>O que muda em relação ao topo atual</h2>
+      <ul>
+        <li>O vídeo de vendas sai do topo. No lugar, uma conversa de exemplo se digita sozinha, como o briefing pede na página 2.</li>
+        <li>O personagem fica no canto do quadro, e os olhos acompanham a linha que está sendo digitada.</li>
+        <li>O título do projeto muda de "Projeto sem nome" para "Excel para processos seletivos" quando a resposta chega.</li>
+        <li>Rótulo "Exemplo ilustrativo" e botão "Rever". Não há campo para digitar: a frase é pronta.</li>
+        <li>Com o movimento reduzido ou sem JavaScript, a conversa aparece inteira, já no estado final.</li>
+        <li>O exemplo é Excel, como no briefing. No resto do site, o exemplo continua sendo o curso de astronomia. Se esta prévia for aprovada, vale decidir se o exemplo do topo acompanha o resto.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const root = document.querySelector('[data-demo]');
+    const lines = [...root.querySelectorAll('[data-line]')];
+    const title = root.querySelector('[data-title]');
+    const eyes = root.querySelector('[data-eyes]');
+    const again = root.querySelector('[data-again]');
+    const texts = lines.map(l => l.textContent);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers = [];
+    const wait = ms => new Promise(r => timers.push(setTimeout(r, ms)));
+    const cur = document.createElement('span'); cur.className = 'demo__cur'; cur.setAttribute('aria-hidden', 'true');
+
+    // os olhos olham para o cursor (no máximo 6 unidades para os lados e 3 para baixo)
+    function look() {
+      const m = root.querySelector('.mascot').getBoundingClientRect();
+      const c = cur.getBoundingClientRect();
+      if (!c.width) { eyes.style.transform = ''; return; }
+      const dx = Math.max(-1, Math.min(1, (c.left - (m.left + m.width / 2)) / (m.width * 1.2)));
+      const dy = Math.max(-1, Math.min(1, (c.top - (m.top + m.height / 2)) / (m.height * 1.2)));
+      eyes.style.transform = `translate(${(dx * 6).toFixed(1)}px, ${(dy * 3).toFixed(1)}px)`;
+    }
+
+    async function type(li, text, speed) {
+      li.textContent = ''; li.append(cur);
+      for (let i = 1; i <= text.length; i++) {
+        li.textContent = text.slice(0, i); li.append(cur); look();
+        await wait(speed + Math.random() * speed);
+      }
+    }
+
+    async function play() {
+      timers.forEach(clearTimeout); timers = [];
+      title.textContent = 'Projeto sem nome'; title.classList.remove('is-set');
+      lines.forEach(l => { l.textContent = ''; });
+      await wait(500);
+      await type(lines[0], texts[0], 45);
+      await wait(600);
+      await type(lines[1], texts[1], 22);
+      await wait(900);
+      await type(lines[2], texts[2], 55);
+      await wait(500);
+      cur.remove(); eyes.style.transform = '';
+      title.textContent = 'Excel para processos seletivos'; title.classList.add('is-set');
+    }
+
+    if (reduce) { again.hidden = true; return; }
+    again.addEventListener('click', play);
+    play();
+  })();
+  </script>
+</body>
+</html>
