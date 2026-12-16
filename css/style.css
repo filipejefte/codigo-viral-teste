@@ -954,3 +954,53 @@ a { color: inherit; }
   .sell__layer--light .replay:active { color: var(--green-l); border-color: var(--green-l); }
 }
 .rm .replay { display: none; }
+
+/* ---------- Ponto 4 do briefing (16/12): atalho dos vídeos e projeto salvo ----------
+   Blocos de terminal na mesma linguagem do "$ reembolso" da garantia e do
+   código do fechamento. Ficam visíveis sem JavaScript; com JS, entram ao aparecer. */
+.shortcut, .savelog {
+  display: grid; gap: 8px; max-width: 46ch; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: rgba(3, 6, 3, .82);
+}
+.shortcut__cmd { margin: 0; min-height: 1.4em; font: 500 14px/1.4 var(--f-mono); font-variant-ligatures: none; color: var(--ink); }
+.shortcut__cur { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; background: var(--neon); animation: cursor 1.1s steps(1) infinite; }
+.shortcut__txt { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+
+.savelog__file { display: flex; align-items: center; gap: 8px; margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--soft); }
+.savelog__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px rgba(140, 255, 63, .7); }
+.savelog__state { margin-left: auto; padding: 2px 7px; border-radius: 4px; background: var(--neon); color: var(--neon-ink); font-weight: 700; letter-spacing: .06em; }
+.savelog__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font: 500 12.5px/1.4 var(--f-mono); color: var(--soft); }
+.savelog__list li { display: grid; grid-template-columns: 11.5ch 1fr; gap: 10px; }
+.savelog__list time { white-space: nowrap; }
+.savelog__list time { color: var(--mute, #7d8c78); }
+.savelog__list .is-now { color: var(--ink); }
+.savelog__list .is-now time { color: var(--neon); }
+
+/* entrada: as linhas do log aparecem uma a uma */
+.savelog.is-armed .savelog__list li, .savelog.is-armed .savelog__state { opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .45s var(--ease-out); }
+.savelog.is-armed.is-on .savelog__list li, .savelog.is-armed.is-on .savelog__state { opacity: 1; transform: none; }
+.savelog.is-on .savelog__list li:nth-child(2) { transition-delay: .45s; }
+.savelog.is-on .savelog__list li:nth-child(3) { transition-delay: .9s; }
+.savelog.is-on .savelog__state { transition-delay: 1.4s; }
+.shortcut.is-armed .shortcut__txt { opacity: 0; transition: opacity .5s 1.4s; }
+.shortcut.is-armed.is-on .shortcut__txt { opacity: 1; }
+.rm .shortcut__cur { animation: none; }
+
+/* oferta: o arquivo que a pessoa recebe */
+.offer__file { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(140, 255, 63, .05); }
+.offer__file-ico svg { display: block; width: 42px; height: 50px; fill: rgba(5, 8, 5, .8); stroke: var(--neon); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.offer__file-ico .offer__file-code { fill: none; }
+.offer__file p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.offer__file strong { display: block; margin-bottom: 3px; font: 700 19px/1.2 var(--f-display); letter-spacing: -.01em; color: var(--ink); }
+
+@media (max-width: 959px) {
+  .shortcut, .savelog { padding: 10px 12px; }
+  .shortcut__txt { font-size: 14px; }
+}
+/* celular: a cena é curta, então os blocos mostram só o essencial */
+@media (max-width: 959px) {
+  .savelog__list li:not(.is-now), .savelog__file { display: none; }
+  .savelog { padding: 9px 12px; }
+  .savelog.is-on .savelog__list .is-now { transition-delay: .2s; }
+  .shortcut__more { display: none; }
+}
