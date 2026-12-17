@@ -132,3 +132,67 @@
     }));
   });
 })();
+
+/* 28 · uma janela só. As abas trocam o estado em qualquer tela; no computador,
+   sem movimento reduzido, a rolagem da seção também troca (e o clique na aba rola até lá). */
+(function () {
+  const sec = document.getElementById('janela');
+  if (!sec) return;
+  const box = sec.querySelector('[data-win]');
+  const tabs = [...sec.querySelectorAll('[role=tab]')];
+  const panes = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const fileOut = sec.querySelector('[data-win-file]');
+  const stateOut = sec.querySelector('[data-win-state]');
+  const track = sec.querySelector('.win__track');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 900px)');
+  const pinned = () => wide.matches && !reduce;
+  let cur = -1;
+  sec.classList.add('js');
+
+  function show(i) {
+    if (i === cur) return;
+    cur = i;
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+      panes[k].classList.toggle('is-on', k === i);
+      panes[k].setAttribute('aria-hidden', String(k !== i));
+    });
+    box.dataset.state = i;
+    fileOut.textContent = panes[i].dataset.file;
+    stateOut.textContent = tabs[i].textContent.toLowerCase();
+  }
+
+  function fromScroll() {
+    if (!pinned()) return;
+    const r = track.getBoundingClientRect();
+    const p = Math.min(.999, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    show(Math.floor(p * tabs.length));
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      if (pinned()) {
+        const top = scrollY + track.getBoundingClientRect().top;
+        const span = track.offsetHeight - innerHeight;
+        scrollTo({ top: top + span * (i + .5) / tabs.length, behavior: 'smooth' });
+      }
+      show(i);
+    });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus();
+      n.click();
+    });
+  });
+
+  show(0);
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; fromScroll(); }); }, { passive: true });
+  addEventListener('resize', fromScroll);
+  fromScroll();
+})();

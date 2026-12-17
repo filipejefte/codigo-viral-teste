@@ -61,7 +61,7 @@
     try { sessionStorage.setItem('cv-boot', '1'); } catch (e) {}
     const log = boot.querySelector('.boot__log');
     const TEXT = 'codigo_viral // terminal\n\n> estabelecendo conexão ........ ok\n> abrindo o código-fonte ........ ok\n> acesso liberado.';
-    const CPS = 95;
+    const CPS = 200; // ponto 34: a abertura dura menos de um segundo
     const EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
     let done = false;
     const finish = () => {
@@ -80,11 +80,11 @@
       const n = Math.floor((now - t0) / 1000 * CPS);
       log.textContent = TEXT.slice(0, n);
       if (n < TEXT.length) requestAnimationFrame(type);
-      else setTimeout(finish, 340);
+      else setTimeout(finish, 180);
     };
     requestAnimationFrame(type);
     // se a aba abrir em segundo plano, o quadro não chega: não prenda a página
-    setTimeout(finish, 4200);
+    setTimeout(finish, 1800);
   } else {
     bootDone();
   }
@@ -102,7 +102,7 @@
   /* ---------- 1. Chuva de código ---------- */
   const mx = document.querySelector('.matrix');
   const RG = '01010101010{}<>/=;:+*#ABCDEFHKLMNPRSTUXZ';
-  const TRAIL = 'rgba(140,255,63,.78)';
+  const TRAIL = 'rgba(65, 255, 131,.78)';
   const R = { ctx: mx.getContext('2d'), cols: [], cell: 18, W: 0, H: 0, rows: 0, dir: 1, speed: 1, inten: .4, target: .4, boost: 0, boostI: 0 };
 
   function rainBuild() {
@@ -143,7 +143,7 @@
         for (let r = from + st, n = 0; r !== to && n < 6; r += st, n++) paint(i, r, any(RG), TRAIL);
         col.hr = to;
         col.hc = any(RG);
-        paint(i, to, col.hc, '#e4ffd2');
+        paint(i, to, col.hc, '#d8ffe6');
       }
       if ((R.dir > 0 && to > R.rows + 18) || (R.dir < 0 && to < -18)) {
         col.y = R.dir > 0 ? -Math.random() * 12 : R.rows + Math.random() * 12;
@@ -156,7 +156,7 @@
     for (let k = 0; k < R.cols.length * .06; k++) {
       const i = (Math.random() * R.cols.length) | 0, col = R.cols[i];
       if (!col.on || col.hr === null) continue;
-      paint(i, col.hr - R.dir * (2 + ((Math.random() * 10) | 0)), any(RG), 'rgba(140,255,63,.5)');
+      paint(i, col.hr - R.dir * (2 + ((Math.random() * 10) | 0)), any(RG), 'rgba(65, 255, 131,.5)');
     }
   }
   function rainWarm(n) { for (let i = 0; i < n; i++) rainStep(); }
@@ -189,7 +189,7 @@
     [['codigoViral', 'v'], ['.', 'p'], ['iniciar', 'f'], ['(', 'p'], ['voce', 'v'], [');', 'p']],
   ];
   const HL = 4;
-  const COLOR = { c: '#5f7d59', k: '#b6ff7a', v: '#c6cfc1', p: '#7f8c7a', n: '#8cff3f', f: '#f1f5ec', z: '#8cff3f', T: '#8cff3f' };
+  const COLOR = { c: '#5f7d59', k: '#8dffb6', v: '#c6cfc1', p: '#7f8c7a', n: '#41ff83', f: '#f1f5ec', z: '#41ff83', T: '#41ff83' };
   const L = { W: 0, H: 0, dpr: 1, F: 16, a: 9.6, lh: 28, lines: [], total: 0, panel: null, zero: null, zmax: 100 };
 
   function portalBuild() {
@@ -283,7 +283,7 @@
     ctx.fillStyle = 'rgba(4,10,4,.9)';
     ctx.fill();
     ctx.lineWidth = 1 / s;
-    ctx.strokeStyle = 'rgba(140,255,63,.28)';
+    ctx.strokeStyle = 'rgba(65, 255, 131,.28)';
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(pn.x, pn.y + pn.bar);
@@ -295,14 +295,14 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#8e9a89';
     ctx.fillText('voce.js', pn.x + F * 1.15, pn.y + pn.bar / 2);
-    ctx.fillStyle = '#8cff3f';
+    ctx.fillStyle = '#41ff83';
     ctx.fillRect(pn.x + pn.w - F * 1.6, pn.y + pn.bar / 2 - F * .2, F * .4, F * .4);
 
     // linha selecionada
     const hlLine = L.lines[HL];
     if (hl > 0) {
       const x0 = pn.x + 1 / s, x1 = hlLine.end + a * .5;
-      ctx.fillStyle = `rgba(140,255,63,${(.2 * hl).toFixed(3)})`;
+      ctx.fillStyle = `rgba(65, 255, 131,${(.2 * hl).toFixed(3)})`;
       ctx.fillRect(x0, hlLine.y - lh / 2, (x1 - x0) * hl, lh);
     }
 
@@ -322,7 +322,7 @@
       if (typed > line.start || (line.toks.length === 0 && typed >= line.start)) {
         if (vis(pn.x, L.gx, line.y)) {
           ctx.textAlign = 'right';
-          ctx.fillStyle = line === hlLine && hl > .5 ? '#8cff3f' : 'rgba(142,154,137,.55)';
+          ctx.fillStyle = line === hlLine && hl > .5 ? '#41ff83' : 'rgba(142,154,137,.55)';
           ctx.fillText(String(line.num), L.gx, line.y);
         }
       }
@@ -352,7 +352,7 @@
 
     // cursor: fixo enquanto digita, piscando quando para, some ao entrar no zero
     if (cur && ze < .02 && (typed < L.total || (t * 1.1) % 1 < .55)) {
-      ctx.fillStyle = '#8cff3f';
+      ctx.fillStyle = '#41ff83';
       ctx.fillRect(cur.x + 1, cur.y - F * .62, a * .9, F * 1.24);
     }
 

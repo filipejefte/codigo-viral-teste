@@ -98,7 +98,7 @@
     g.fillText('CURSO ONLINE', x0, h * .67);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     g.fillStyle = '#f5f1ea';
-    g.font = `800 ${Math.round(w * .2)}px "Inter Tight", "Inter", system-ui, sans-serif`;
+    g.font = `800 ${Math.round(w * .2)}px "Space Grotesk", "Inter", system-ui, sans-serif`;
     g.fillText('ÓRBITA', x0 - w * .01, h * .8);
     g.fillStyle = '#c9d2dc';
     g.font = `500 ${Math.round(w * .058)}px "Inter", system-ui, sans-serif`;
@@ -136,7 +136,7 @@
         g.fillStyle = '#030503';
         g.fillRect(x * cs, y * cs, cs, cs);
         if (Math.random() < .55) {
-          g.fillStyle = d < .06 ? '#e4ffd2' : `rgba(140,255,63,${(.25 + Math.random() * .5).toFixed(2)})`;
+          g.fillStyle = d < .06 ? '#d8ffe6' : `rgba(65, 255, 131,${(.25 + Math.random() * .5).toFixed(2)})`;
           g.fillText(GL[(Math.random() * GL.length) | 0], x * cs + cs / 2, y * cs + cs / 2);
         }
       }

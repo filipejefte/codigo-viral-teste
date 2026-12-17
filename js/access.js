@@ -40,7 +40,7 @@
       const lg = document.createElementNS(NS, 'linearGradient');
       lg.id = 'cv-chrome';
       lg.setAttribute('x1', '0'); lg.setAttribute('y1', '0'); lg.setAttribute('x2', '1'); lg.setAttribute('y2', '1');
-      [['0', '#3f9f16'], ['.35', '#b9ff8a'], ['.5', '#f4ffe8'], ['.65', '#a6ff6b'], ['1', '#2f8a0c']].forEach(([o, c]) => {
+      [['0', '#3f9f16'], ['.35', '#b9ff8a'], ['.5', '#eafff2'], ['.65', '#a6ff6b'], ['1', '#2f8a0c']].forEach(([o, c]) => {
         const st = document.createElementNS(NS, 'stop');
         st.setAttribute('offset', o);
         st.setAttribute('stop-color', c);
@@ -129,7 +129,7 @@
       const y = lerp(q.sy, q.ty, e) + fall;
       if (Math.random() < .04) q.g = q.g === '0' ? '1' : '0';
       g.globalAlpha = a * (c > .98 ? 1 : .55 + .45 * c);
-      g.fillStyle = c > .98 ? '#e4ffd2' : '#8cff3f';
+      g.fillStyle = c > .98 ? '#d8ffe6' : '#41ff83';
       g.fillText(q.g, x, y);
     });
     g.globalAlpha = 1;
@@ -197,7 +197,7 @@
   buy.addEventListener('click', e => {
     if (buy.getAttribute('href') !== '#acesso') return;
     e.preventDefault();
-    const text = 'Prévia · o link de compra entra quando a oferta for definida';
+    const text = 'Prévia · o link de compra da Kiwify entra quando o checkout for definido';
     if (window.CV && CV.decode) CV.decode(msg, text, 520); else msg.textContent = text;
   });
 

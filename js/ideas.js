@@ -70,7 +70,7 @@
     const persp = 3.4;
 
     // Esfera
-    ctx.fillStyle = '#8cff3f';
+    ctx.fillStyle = '#41ff83';
     for (const q of pts) {
       const k = clamp(formed * 1.4 - q.d * .4);
       const e = k * k * (3 - 2 * k);
@@ -103,7 +103,7 @@
         const a = tun * Math.min(1, (1 - z) * 1.5) * sm(0, .1, z);
         if (a < .02) continue;
         ctx.globalAlpha = a;
-        ctx.fillStyle = z < .35 ? '#d9ffc0' : '#8cff3f';
+        ctx.fillStyle = z < .35 ? '#d9ffc0' : '#41ff83';
         ctx.font = `700 ${Math.round(7 / zz)}px "JetBrains Mono", monospace`;
         ctx.fillText(g.c, px, py);
       }

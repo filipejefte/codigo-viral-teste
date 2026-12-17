@@ -9,7 +9,7 @@
     constructor(canvas, opts) {
       this.c = canvas;
       this.x = canvas.getContext('2d');
-      this.o = Object.assign({ size: 14, fade: .085, density: .55, color: '140,255,63' }, opts);
+      this.o = Object.assign({ size: 14, fade: .085, density: .55, color: '65, 255, 131' }, opts);
       this.resize();
     }
     resize() {

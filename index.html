@@ -6,7 +6,7 @@
   <title>Código Viral · Da ideia ao negócio</title>
   <meta name="description" content="Você traz a ideia. O Código Viral ajuda a criar o negócio: pesquisa, produto, página de vendas e vídeos para divulgar. Dá para começar sem aparecer.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#050805">
+  <meta name="theme-color" content="#060907">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -15,9 +15,9 @@
   <!-- og:image e og:url entram quando o domínio estiver definido (precisam de endereço absoluto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('cv-boot'))document.documentElement.classList.add('booting')}catch(e){}</script>
+  <script>/* abertura em terminal só na primeira visita; nunca com movimento reduzido, economia de dados ou no navegador do Instagram/Facebook (ponto 34) */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('cv-boot')&&!/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent)&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('booting')}catch(e){}</script>
 </head>
 <body>
   <canvas class="matrix" aria-hidden="true"></canvas>
@@ -79,7 +79,7 @@
           <svg class="mascot" viewBox="0 0 200 210" aria-hidden="true">
             <defs>
               <radialGradient id="mgFill" cx="38%" cy="32%" r="75%">
-                <stop offset="0" stop-color="#D4FF9A"/><stop offset=".5" stop-color="#86F43F"/><stop offset="1" stop-color="#3DB31A"/>
+                <stop offset="0" stop-color="#C2FFDA"/><stop offset=".5" stop-color="#41FF83"/><stop offset="1" stop-color="#12A04A"/>
               </radialGradient>
               <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#1B3A1E"/><stop offset=".6" stop-color="#0C1C0E"/><stop offset="1" stop-color="#050C06"/>
@@ -689,6 +689,73 @@
     </section>
 
     <!-- 06 · ACESSO: as quatro etapas compilam no sistema, e a oferta aparece -->
+    <!-- 06 · Uma janela só (ponto 28 do briefing): o mesmo projeto passa de ideia a pesquisa, produto, página e vídeo.
+         No computador a rolagem troca o estado; no celular e com movimento reduzido, as abas. -->
+    <section class="xp win" id="janela" data-chapter="06" data-label="ACESSO" data-rain=".14" aria-labelledby="janela-title">
+      <div class="win__track">
+        <div class="win__stage">
+          <div class="xp__head win__head">
+            <p class="sys"><span class="sys__dot"></span>06 <span class="sys__sep">/</span> ACESSO</p>
+            <h2 class="display" id="janela-title" data-decode><span class="l1">Uma janela.</span><span class="l2">Do começo ao post.</span></h2>
+            <p class="lead">É o mesmo projeto do início ao fim. A ideia vira pesquisa, a pesquisa vira curso, o curso ganha página e a página ganha vídeos.</p>
+          </div>
+          <div class="win__box" data-win data-state="0">
+            <div class="win__bar">
+              <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win__file" data-win-file>orbita/ideia.txt</span>
+            </div>
+            <div class="win__tabs" role="tablist" aria-label="Estado do projeto">
+              <button type="button" role="tab" id="win-t0" aria-controls="win-p0" aria-selected="true">Ideia</button>
+              <button type="button" role="tab" id="win-t1" aria-controls="win-p1" aria-selected="false" tabindex="-1">Pesquisa</button>
+              <button type="button" role="tab" id="win-t2" aria-controls="win-p2" aria-selected="false" tabindex="-1">Produto</button>
+              <button type="button" role="tab" id="win-t3" aria-controls="win-p3" aria-selected="false" tabindex="-1">Página</button>
+              <button type="button" role="tab" id="win-t4" aria-controls="win-p4" aria-selected="false" tabindex="-1">Vídeo</button>
+            </div>
+            <div class="win__panes">
+              <div class="win__pane" role="tabpanel" id="win-p0" aria-labelledby="win-t0" data-file="orbita/ideia.txt">
+                <p class="win__chat win__chat--you">quero ensinar astronomia para iniciantes</p>
+                <p class="win__chat">Quem você imagina aprendendo com você? Alguém que nunca usou telescópio?</p>
+                <p class="win__chat win__chat--you">isso, gente curiosa que olha o céu e não sabe o que vê</p>
+              </div>
+              <div class="win__pane" role="tabpanel" id="win-p1" aria-labelledby="win-t1" data-file="orbita/pesquisa.md">
+                <ul class="win__checks">
+                  <li><b>Quem compraria</b>Adultos curiosos, sem telescópio</li>
+                  <li><b>O que usam hoje</b>Vídeos soltos e aplicativos de mapa do céu</li>
+                  <li class="is-open"><b>O que falta testar</b>Se pagam por três aulas curtas</li>
+                </ul>
+              </div>
+              <div class="win__pane" role="tabpanel" id="win-p2" aria-labelledby="win-t2" data-file="orbita/curso/">
+                <p class="win__name">Órbita: o céu a olho nu</p>
+                <ol class="win__lessons">
+                  <li><span>01</span>Como achar o norte à noite</li>
+                  <li><span>02</span>Planeta ou estrela?</li>
+                  <li><span>03</span>Seu primeiro mapa do céu</li>
+                </ol>
+              </div>
+              <div class="win__pane" role="tabpanel" id="win-p3" aria-labelledby="win-t3" data-file="orbita/pagina.html">
+                <div class="win__page">
+                  <span class="win__kicker">CURSO ONLINE</span>
+                  <span class="win__h">Aprenda a ler o céu.</span>
+                  <span class="win__cta"><span class="win__btn">Quero começar</span><span class="win__pay">Kiwify · teste</span></span>
+                </div>
+              </div>
+              <div class="win__pane" role="tabpanel" id="win-p4" aria-labelledby="win-t4" data-file="orbita/video_01.mp4">
+                <div class="win__video">
+                  <span class="win__phone" aria-hidden="true"><span>Marte não é uma estrela.</span></span>
+                  <ul class="win__sched">
+                    <li><b>Gancho</b>0–3 s</li>
+                    <li><b>Destino</b>Reels · TikTok · Shorts</li>
+                    <li><b>Agendado</b>ter · 19h, depois da sua revisão</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="win__status" aria-hidden="true"><span class="guard__prompt">$</span> estado: <b data-win-state>ideia</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="access" id="acesso" data-chapter="06" data-label="ACESSO" data-rain=".3" aria-labelledby="access-title">
       <div class="access__pin">
         <div class="access__stage">
@@ -728,7 +795,7 @@
         </div>
       </div>
 
-      <div class="offer">
+      <div class="offer" id="oferta">
         <div class="offer__card">
           <div class="offer__inc">
             <p class="sys"><span class="sys__dot"></span>O QUE VOCÊ RECEBE</p>
@@ -736,6 +803,8 @@
               <span class="offer__file-ico" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M6 2h24l12 12v40H6z"/><path d="M30 2v12h12"/><path class="offer__file-code" d="M19 30l-5 5 5 5M29 30l5 5-5 5"/></svg></span>
               <p><strong>O arquivo do Código Viral + guia de uso</strong>Você abre o arquivo no ChatGPT ou no Claude, no computador ou no celular, e conta sua ideia. O guia mostra o primeiro passo.</p>
             </div>
+            <!-- ponto 22 do briefing: a primeira etapa do guia, como ela aparece para quem compra -->
+            <p class="term offer__step"><span><span class="guard__prompt">$</span>guia · passo 1</span> <b>Abra o ChatGPT ou o Claude, envie o arquivo e conte sua ideia em uma frase.</b></p>
             <p class="sys sys--dim">COM ELE, VOCÊ FAZ</p>
             <ol class="offer__list">
               <li><span class="offer__num">02</span><span><strong>Pesquisa</strong>Descobre o que você pode vender.</span></li>
@@ -745,13 +814,21 @@
             </ol>
           </div>
           <div class="offer__buy">
-            <p class="sys sys--dim">ARQUIVO + GUIA DE USO</p>
-            <p class="offer__price is-tbd"><span class="offer__cur">R$</span><span class="offer__val">A definir</span></p>
+            <!-- pontos 22 e 33: o mesmo preço e as mesmas condições do Código Viral de edição de vídeo -->
+            <p class="offer__pill">Pagamento único</p>
+            <p class="offer__from">de <s>R$ 449</s> por</p>
+            <p class="offer__price"><span class="offer__cur">R$</span><span class="offer__val">97</span></p>
+            <p class="offer__inst">Ou 12x de R$ 10,03 no cartão.</p>
             <a class="btn offer__btn" href="#acesso" data-checkout>Quero o Código Viral
               <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </a>
-            <p class="offer__note">Assinatura da IA contratada à parte.</p>
-            <p class="sys sys--dim offer__tbd" role="status" data-checkout-msg>Prévia · preço e link de compra entram quando a oferta for definida</p>
+            <p class="offer__note"><strong>Custo à parte:</strong> a assinatura do ChatGPT ou do Claude, contratada direto com eles.</p>
+            <dl class="offer__facts">
+              <div><dt>Entrega</dt><dd>O arquivo e o guia chegam no seu e-mail depois da compra.</dd></div>
+              <div><dt>Garantia</dt><dd>7 dias: se não gostar, devolvemos 100% do valor.</dd></div>
+              <div><dt>Suporte</dt><dd><a href="mailto:suporte@eveningdigital.com">suporte@eveningdigital.com</a></dd></div>
+            </dl>
+            <p class="sys sys--dim offer__tbd" role="status" data-checkout-msg>Prévia · o link de compra da Kiwify, o prazo de acesso e as atualizações entram quando forem confirmados</p>
           </div>
         </div>
       </div>
@@ -786,7 +863,6 @@
           <li class="day"><span>D7</span></li>
         </ol>
         <p class="guard__cmd" aria-hidden="true"><span class="guard__prompt">$</span> reembolso --prazo 7d <span class="guard__ok" data-guard-ok>garantido</span></p>
-        <p class="sys sys--dim guard__tbd">Prévia · 7 dias é o prazo mínimo do Código de Defesa do Consumidor para compras online. Ajuste se a garantia for maior.</p>
       </div>
     </section>
 
@@ -796,32 +872,37 @@
         <p class="sys"><span class="sys__dot"></span>08 <span class="sys__sep">/</span> DÚVIDAS</p>
         <h2 class="display" id="faq-title" data-decode><span class="l1">Antes de</span><span class="l2">entrar.</span></h2>
         <p class="lead">As perguntas que quase todo mundo faz antes de começar.</p>
-        <p class="faq__count" aria-live="polite"><span class="faq__bar" aria-hidden="true"><i></i></span><span data-faq-count>0/6</span> resolvidas</p>
+        <p class="faq__count" aria-live="polite"><span class="faq__bar" aria-hidden="true"><i></i></span><span data-faq-count>0/7</span> resolvidas</p>
       </div>
 
       <div class="faq__list">
+        <!-- ponto 23 do briefing: as quatro perguntas da página 6 primeiro, depois as que o site já tinha -->
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">01</span><span class="qa__q">Preciso aparecer nos vídeos?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Não. Esse é o ponto do Código Viral: o seu negócio vende e divulga sem que você mostre o rosto ou a voz.</p></div>
+          <summary><span class="qa__id" aria-hidden="true">01</span><span class="qa__q">Preciso ter uma ideia pronta?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Não. Uma frase já serve: "quero vender algo para donos de gatos" já é um ponto de partida. O Código Viral faz perguntas para entender o problema e compara caminhos parecidos. Se outra direção fizer mais sentido, ele explica o motivo, e a escolha continua sendo sua.</p></div>
         </details>
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">02</span><span class="qa__q">Preciso saber programar ou usar ferramentas difíceis?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <summary><span class="qa__id" aria-hidden="true">02</span><span class="qa__q">Preciso aparecer ou pagar anúncios?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Não. Você pode usar narração, demonstrações e animações, sem mostrar o rosto. Se preferir, também pode gravar e enviar o material bruto. A estratégia começa com conteúdo orgânico, sem anúncio pago. Alcance, vendas e retorno dependem da oferta, da execução e da resposta do público.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">03</span><span class="qa__q">Funciona no celular? Preciso pagar outras ferramentas?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Funciona no ChatGPT e no Claude, no computador e no celular. A assinatura da IA é contratada à parte, direto com quem a oferece. Conforme o que você fizer, algumas etapas usam contas suas: a hospedagem da página, a plataforma de pagamento, as redes sociais e, se quiser que os posts saiam sozinhos, uma ferramenta de agendamento.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">04</span><span class="qa__q">Ele publica sozinho?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Só se você quiser. Você escolhe os canais, os horários e o que autoriza. A publicação automática depende das conexões com as suas contas e de uma rotina ativa. Sem essa configuração, os conteúdos ficam prontos para você revisar e publicar.</p></div>
+        </details>
+        <details class="qa" name="faq">
+          <summary><span class="qa__id" aria-hidden="true">05</span><span class="qa__q">Preciso saber programar ou usar ferramentas difíceis?</span><span class="qa__icon" aria-hidden="true"></span></summary>
           <div class="qa__a"><p>Não. Você usa o Código Viral conversando com a IA em português, e ela te guia em cada etapa: pesquisa, criação, vendas e divulgação.</p></div>
         </details>
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">03</span><span class="qa__q">Preciso pagar alguma IA?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Sim. O Código Viral funciona dentro do ChatGPT ou do Claude, e a assinatura da IA é contratada à parte, direto com quem a oferece.</p></div>
-        </details>
-        <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">04</span><span class="qa__q">Funciona no celular?</span><span class="qa__icon" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Sim. O Código Viral funciona no ChatGPT e no Claude, no computador e no celular.</p></div>
-        </details>
-        <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">05</span><span class="qa__q">Em quanto tempo eu começo a vender?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <summary><span class="qa__id" aria-hidden="true">06</span><span class="qa__q">Em quanto tempo eu começo a vender?</span><span class="qa__icon" aria-hidden="true"></span></summary>
           <div class="qa__a"><p>Depende do seu projeto e do tempo que você dedica a ele. O Código Viral encurta o caminho da ideia ao primeiro post, mas não promete faturamento.</p></div>
         </details>
         <details class="qa" name="faq">
-          <summary><span class="qa__id" aria-hidden="true">06</span><span class="qa__q">E se eu não gostar?</span><span class="qa__icon" aria-hidden="true"></span></summary>
+          <summary><span class="qa__id" aria-hidden="true">07</span><span class="qa__q">E se eu não gostar?</span><span class="qa__icon" aria-hidden="true"></span></summary>
           <div class="qa__a"><p>Você tem 7 dias de garantia. Peça o reembolso dentro desse prazo e receba todo o valor de volta.</p></div>
         </details>
       </div>
@@ -831,12 +912,19 @@
     <section class="end" id="iniciar" data-chapter="09" data-label="INICIAR" data-rain=".4" aria-labelledby="end-title">
       <div class="end__main">
         <p class="end__code" aria-hidden="true"><span class="end__typed" data-end-code></span><span class="end__cur"></span></p>
-        <h2 class="display end__title" id="end-title" data-decode><span class="l1">Pode ser</span><span class="l2">você.</span></h2>
+        <!-- ponto 24 do briefing: a pergunta do fechamento, a oferta repetida e suporte, termos e privacidade à vista -->
+        <h2 class="display end__title" id="end-title" data-decode><span class="l1">Qual ideia você</span><span class="l2">está adiando?</span></h2>
         <p class="lead end__lead">Você traz a ideia. O Código Viral ajuda a criar o negócio, da pesquisa ao primeiro post.</p>
-        <a class="btn end__btn" href="#acesso">Quero o Código Viral
+        <p class="end__offer"><b>R$ 97</b> à vista ou 12x de R$ 10,03 <span class="sys__sep">·</span> pagamento único</p>
+        <a class="btn end__btn" href="#oferta" data-checkout>Quero o Código Viral
           <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <p class="sys sys--dim end__meta">7 dias de garantia <span class="sys__sep">·</span> Assinatura da IA à parte</p>
+        <ul class="end__links">
+          <li><a href="mailto:suporte@eveningdigital.com">Suporte</a></li>
+          <li><a href="#" data-tbd>Termos de uso</a></li>
+          <li><a href="#" data-tbd>Privacidade</a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -850,14 +938,15 @@
       <ul class="foot__links">
         <li><a href="#" data-tbd>Termos de uso</a></li>
         <li><a href="#" data-tbd>Política de privacidade</a></li>
-        <li><a href="#" data-tbd>Contato</a></li>
+        <li><a href="mailto:suporte@eveningdigital.com">Suporte</a></li>
       </ul>
     </div>
     <div class="foot__legal">
-      <p><span class="foot__tbd">[Razão social]</span> · CNPJ <span class="foot__tbd">[00.000.000/0000-00]</span></p>
+      <!-- ponto 33: os mesmos dados de quem vende o Código Viral de edição de vídeo -->
+      <p>Vendido por Evening Digital LTDA · CNPJ 62.878.041/0001-32 · Rua Pais Leme, 215, Conj. 1713, Pinheiros, São Paulo/SP, CEP 05424-150 · Contato: <a href="mailto:suporte@eveningdigital.com">suporte@eveningdigital.com</a></p>
       <p>ChatGPT é marca da OpenAI e Claude é marca da Anthropic. O Código Viral não é afiliado a nenhuma das duas.</p>
       <p>© 2026 Código Viral. Todos os direitos reservados.</p>
-      <p class="sys sys--dim">Prévia · razão social, CNPJ, contato e links legais entram quando forem definidos</p>
+      <p class="sys sys--dim">Prévia · os termos de uso e a política de privacidade entram quando forem escritos</p>
     </div>
   </footer>
 
@@ -881,5 +970,7 @@
   <script src="js/matrix.js"></script>
   <script src="js/notes.js"></script>
   <script src="js/xtra.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/track.js"></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
     g.textAlign = 'center';
     g.textBaseline = 'top';
     cols[k].forEach((y, i) => {
-      g.fillStyle = Math.random() < .15 ? '#e4ffd2' : 'rgba(140,255,63,.8)';
+      g.fillStyle = Math.random() < .15 ? '#d8ffe6' : 'rgba(65, 255, 131,.8)';
       g.fillText(GL[(Math.random() * GL.length) | 0], i * cw + cw / 2, y * cw);
       cols[k][i] = y * cw > c.height ? -Math.random() * 8 : y + .7;
     });
